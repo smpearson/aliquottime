@@ -1,0 +1,175 @@
+// Builds the site's generated pages: roadmap.html now, the help pages next.
+// Run from anywhere:  node tools/build.mjs
+// It also keeps the top-bar menu the same on index.html and 404.html, and the generated
+// part of styles.css (everything after the PAGES marker).
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as roadmap from './content/roadmap.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+const write = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s); };
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const LOGO30 = read('tools/partials/logo-30.html');
+const HAS_HELP = existsSync(join(ROOT, 'help/index.html'));
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+  + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap">';
+const SITE = 'https://smpearson.github.io/aliquottime/';
+
+// The top-bar menu. `up` is the path back to the site root ('' or '../').
+export function nav(up, active, home = false) {
+  const items = [
+    ['features', 'Features', home ? '#features' : `${up}index.html#features`],
+    ['help', 'Help', `${up}help/`],
+    ['roadmap', 'Roadmap', `${up}roadmap.html`],
+  ].filter(([k]) => k !== 'help' || HAS_HELP);
+  return '<nav aria-label="Sections"><ul>' + items.map(([k, t, h]) =>
+    `<li><a href="${h}"${k === active ? ' aria-current="page"' : ''}>${t}</a></li>`).join('') + '</ul></nav>';
+}
+
+export function page({ path, title, desc, active, body }) {
+  const up = path.includes('/') ? '../'.repeat(path.split('/').length - 1) : '';
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>${esc(title)}: aliquotTime</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
+<link rel="canonical" href="${SITE}${path.replace(/index\.html$/, '')}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}: aliquotTime">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${SITE}og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2F4A1E">
+${FONTS}
+<link rel="stylesheet" href="${up}styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="${up || './'}" aria-label="aliquotTime home">${LOGO30}</a>
+    ${nav(up, active)}
+  </div>
+</header>
+<main id="main">
+${body}
+</main>
+<footer>
+  <div class="wrap">
+    ${LOGO30}
+    <span>Draft site</span>
+  </div>
+</footer>
+</body>
+</html>
+`;
+}
+
+// ---------- Roadmap ----------
+function roadmapPage() {
+  const { intro, groups } = roadmap;
+  const item = ([t, d]) => `<li class="rm-item"><h4>${esc(t)}</h4><p>${esc(d)}</p></li>`;
+  const jump = groups.map((g) => `<li><a href="#${g.id}"><span class="pill ${g.tone}">${esc(g.tag)}</span>${esc(g.title)}</a></li>`).join('');
+  const blocks = groups.map((g) => {
+    const inner = g.items
+      ? `<ul class="rm-list">${g.items.map(item).join('')}</ul>`
+      : g.sections.map(([h, list]) => `<h3 class="rm-sub">${esc(h)}</h3><ul class="rm-list">${list.map(item).join('')}</ul>`).join('');
+    return `  <section class="block rm-group ${g.tone}" id="${g.id}" aria-labelledby="${g.id}-title">
+    <div class="wrap">
+      <div class="rm-head"><span class="pill ${g.tone}">${esc(g.tag)}</span><h2 id="${g.id}-title">${esc(g.title)}</h2></div>
+      <p class="sub">${esc(g.sub)}</p>
+      ${inner}
+    </div>
+  </section>`;
+  }).join('\n');
+  const order = intro.order.map(([t, d], i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('');
+  const body = `  <section class="page-head">
+    <div class="wrap">
+      <h1>${esc(intro.title)}</h1>
+      <p class="lede">${esc(intro.sub)}</p>
+      <ol class="rm-order">${order}</ol>
+      <ul class="rm-jump" aria-label="On this page">${jump}</ul>
+    </div>
+  </section>
+${blocks}`;
+  return page({ path: 'roadmap.html', title: 'Roadmap', desc: intro.sub, active: 'roadmap', body });
+}
+
+// ---------- Shared menu on the hand-made pages ----------
+function syncNav() {
+  let idx = read('index.html');
+  idx = idx.replace(/<nav aria-label="Sections">[\s\S]*?<\/nav>/, nav('', '', true));
+  write('index.html', idx);
+}
+
+// ---------- Styles for generated pages ----------
+const MARK = '/* ===== PAGES (generated by tools/build.mjs; edit there) ===== */';
+const PAGE_CSS = `${MARK}
+nav a[aria-current="page"] { color: var(--moss); font-weight: 600; box-shadow: inset 0 -2px 0 var(--rose); }
+.page-head { background: var(--soft); border-bottom: 1px solid var(--line); }
+.page-head .wrap { padding-top: 64px; padding-bottom: 56px; }
+.page-head h1 { font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--ink); font-size: 44px; line-height: 1.15; margin: 0 0 12px; }
+.page-head p.lede { font-size: 20px; color: var(--muted); margin: 0; max-width: 680px; }
+.pill { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; border-radius: 999px; padding: 3px 11px; line-height: 1.5; white-space: nowrap; }
+.pill.now { background: var(--moss); color: #fff; }
+.pill.built { background: #E4EDDC; color: var(--moss); }
+.pill.building { background: var(--tint); color: #8E2450; }
+.pill.planned { background: #fff; color: var(--moss); box-shadow: inset 0 0 0 1.5px var(--moss); }
+.pill.later { background: #fff; color: var(--muted); box-shadow: inset 0 0 0 1.5px #C9C4C6; }
+.rm-order { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rm-order li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; }
+.rm-order .num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--tint); color: var(--moss); font-family: 'Fredoka', sans-serif; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.rm-order h3 { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; color: var(--ink); margin: 2px 0 4px; }
+.rm-order p { margin: 0; font-size: 15px; line-height: 1.5; }
+.rm-jump { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.rm-jump a { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 500; font-size: 15px; }
+.rm-jump a:hover { color: var(--moss); text-decoration: underline; }
+.rm-group { border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+section.block.rm-group { padding: 64px 0; }
+.rm-group.building { background: var(--soft); }
+.rm-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.rm-head h2 { margin: 0 !important; }
+section.block.rm-group p.sub { margin-bottom: 28px; }
+.rm-sub { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 21px; color: var(--moss); margin: 34px 0 14px; }
+.rm-sub:first-of-type { margin-top: 0; }
+.rm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rm-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 18px; border-top: 4px solid var(--line); }
+.now .rm-item { border-top-color: var(--moss); }
+.built .rm-item { border-top-color: #9DB98A; }
+.building .rm-item { border-top-color: var(--rose); }
+.planned .rm-item { border-top-color: #CFDCC5; }
+.rm-item h4 { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; color: var(--ink); margin: 0 0 6px; }
+.rm-item p { margin: 0; font-size: 15px; line-height: 1.55; }
+@media (max-width: 1000px) { .rm-list, .rm-order { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .page-head .wrap { padding-top: 44px; padding-bottom: 40px; }
+  .page-head h1 { font-size: 34px; }
+  .page-head p.lede { font-size: 18px; }
+  .rm-list, .rm-order { grid-template-columns: 1fr; gap: 12px; }
+  section.block.rm-group { padding: 48px 0; }
+}
+@media (max-width: 560px) {
+  header.top .wrap { height: auto; flex-wrap: wrap; padding-top: 12px; padding-bottom: 10px; row-gap: 8px; }
+  nav ul { display: flex !important; gap: 20px; }
+}
+`;
+function syncCss() {
+  let css = read('styles.css');
+  const at = css.indexOf(MARK);
+  css = (at >= 0 ? css.slice(0, at) : css.trimEnd() + '\n') + PAGE_CSS;
+  write('styles.css', css);
+}
+
+write('roadmap.html', roadmapPage());
+syncNav();
+syncCss();
+console.log('built roadmap.html; synced the menu and styles');
