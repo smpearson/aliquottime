@@ -39,7 +39,7 @@ export const SECTIONS = [
   },
   {
     id: 'core',
-    title: 'Your core',
+    title: 'Your facility',
     questions: [
       { id: 'coreName', type: 'text', label: 'Core name', required: true, placeholder: 'For example, Flow Cytometry Core' },
       { id: 'coreTypes', type: 'multi', label: 'What kind of core is it?', help: 'Select all that apply.', other: true, options: ['Flow cytometry', 'Genomics and sequencing', 'Single-cell', 'Spatial biology', 'Light microscopy and imaging', 'Electron microscopy or cryo-EM', 'Mass spectrometry and proteomics', 'Metabolomics', 'Histology and pathology', 'Bioinformatics', 'Structural biology', 'Antibody or protein production', 'Animal imaging', 'CRISPR and screening', 'Shared equipment'] },
