@@ -113,12 +113,13 @@ ${blocks}`;
 
 // ---------- Get started (the new-core questionnaire) ----------
 function startPage() {
-  const { INTRO, SECTIONS, GLANCE, ENDPOINT } = quiz;
+  const { INTRO, SECTIONS, GLANCE, ENDPOINT, BOOKING } = quiz;
   const cfg = {
     endpoint: ENDPOINT,
     intro: INTRO,
     sections: SECTIONS,
     glance: GLANCE,
+    booking: BOOKING,
     mascots: {
       wave: mascotImg('wave', '', 'st-mascot', 'A cartoon armadillo with a calendar-page shell, waving hello', 'left'),
       check: mascotImg('check', '', 'st-mascot', 'The armadillo holding up a green check mark', 'left'),

@@ -187,3 +187,50 @@ html.st-locked { overflow: hidden; }
   .st-rv-sec { break-inside: avoid; }
 }
 @media (prefers-reduced-motion: reduce) { .st-track i, .st-chip, .st-btn { transition: none; } }
+
+/* ===== Question controls: (i) button, checkbox and radio lists, dropdowns, pairs ===== */
+.st-label-row { position: relative; display: flex; align-items: center; gap: 6px; margin: 0 0 10px; }
+.st-label-row .st-label { margin: 0; }
+legend.st-label { position: relative; width: 100%; }
+.st-info-wrap { display: inline-flex; vertical-align: -5px; margin-left: 4px; }
+.st-label-row .st-info-wrap { margin-left: 0; }
+.st-info { width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: color 0.15s, background 0.15s; }
+.st-info:hover, .st-info-wrap.open .st-info { color: var(--moss); background: var(--soft); }
+.st-info:focus-visible { outline: 3px solid var(--rose); outline-offset: 1px; }
+.st-info .st-ic { width: 20px; height: 20px; }
+.st-tip { display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 20; width: max-content; max-width: min(380px, 100%); background: var(--ink); color: #fff; font-size: 14px; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; padding: 10px 13px; border-radius: 10px; box-shadow: 0 12px 28px -10px rgba(31, 36, 25, 0.45); }
+.st-info-wrap:hover .st-tip, .st-info-wrap.open .st-tip { display: block; }
+
+.st-opts { display: grid; gap: 2px; max-width: 640px; }
+.st-opts.two { grid-template-columns: 1fr 1fr; column-gap: 10px; max-width: none; }
+.st-opt { position: relative; display: flex; align-items: center; gap: 12px; padding: 7px 10px; margin-left: -10px; border-radius: 10px; background: transparent; font-size: 15px; color: var(--text); cursor: pointer; user-select: none; line-height: 1.35; transition: background 0.15s; }
+.st-opt:hover { background: var(--soft); }
+.st-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.st-box { flex: none; width: 20px; height: 20px; border: 2px solid #B9B2B5; border-radius: 6px; background: #fff; display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s, border-color 0.15s; }
+.radios .st-box { border-radius: 50%; }
+.st-box-tick { width: 14px; height: 14px; color: #fff; opacity: 0; }
+.st-opt.on { color: var(--ink); }
+.checks .st-opt.on .st-box { background: var(--moss); border-color: var(--moss); }
+.checks .st-opt.on .st-box-tick { opacity: 1; }
+.radios .st-opt.on .st-box { border-color: var(--moss); background: radial-gradient(circle, var(--moss) 0 4px, #fff 4.6px); }
+.st-opt:has(input:focus-visible) { outline: 3px solid var(--rose); outline-offset: 2px; }
+
+.st-select select { max-width: 440px; appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%235C6157' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; }
+.st-half .st-select select { max-width: none; }
+
+.st-pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: start; }
+@media (max-width: 720px) {
+  .st-pair { grid-template-columns: 1fr; }
+  .st-opts.two { grid-template-columns: 1fr; }
+  .st-opt { font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .st-opt, .st-box, .st-info { transition: none; } }
+
+/* thank-you card: book the setup call */
+.st-book { margin: 0 0 24px; padding: 20px 22px; border-radius: 16px; background: #F3F6EF; box-shadow: inset 0 0 0 1px #DCE4D4; max-width: 560px; }
+.st-book h3 { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 20px; color: var(--ink); margin: 0 0 4px; }
+.st-book p { margin: 0 0 16px; color: var(--text); }
+a.st-btn { text-decoration: none; }
+a.st-btn:hover { color: #fff; }
+/* nothing is saved once the answers are sent */
+dialog:has(.st-in-dialog) .st-dlg-saved { visibility: hidden; }

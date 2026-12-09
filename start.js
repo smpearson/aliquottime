@@ -96,14 +96,43 @@
   const PLUS = '<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
   const CROSS = '<path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
   const PEN = '<path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>';
+  const INFO = '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.7v.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>';
+
+  // A small (i) button beside a question. Its text shows on hover, or on a tap or click.
+  function infoTip(q, id) {
+    const tid = `${id}-info`;
+    const box = el('span', { class: 'st-info-wrap' });
+    const btn = el('button', { type: 'button', class: 'st-info', 'aria-label': 'More info', 'aria-expanded': 'false', 'aria-controls': tid }, icon(INFO));
+    const tip = el('span', { class: 'st-tip', id: tid, role: 'note', text: q.info });
+    const set = (on) => { box.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    btn.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); const on = !box.classList.contains('open'); closeTips(); set(on); });
+    btn.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && box.classList.contains('open')) { ev.preventDefault(); ev.stopPropagation(); set(false); } });
+    box.append(btn, tip);
+    return box;
+  }
+  function closeTips() { root.querySelectorAll('.st-info-wrap.open').forEach((b) => { b.classList.remove('open'); const x = b.querySelector('.st-info'); if (x) x.setAttribute('aria-expanded', 'false'); }); }
+  document.addEventListener('click', closeTips);
+
+  // How a choice question shows its answers: buttons for a few short ones, a list for
+  // longer ones and for select-all questions, a dropdown for a long pick-one list.
+  function lookOf(q) {
+    if (q.look) return q.look;
+    if (q.type === 'multi') return 'list';
+    const opts = q.options.map(opt);
+    const n = opts.length + (q.other ? 1 : 0);
+    if (n >= 7) return 'select';
+    if (n <= 5 && opts.every((o) => o.v.length <= 30)) return 'pills';
+    return 'list';
+  }
 
   // ---------- question controls ----------
   function field(q, s) {
     const id = `q-${q.id}`;
     const req = q.required ? el('span', { class: 'st-req', text: 'Required' }) : null;
     const help = q.help ? el('p', { class: 'st-help', id: `${id}-help`, text: q.help }) : null;
+    const info = q.info ? infoTip(q, id) : null;
     const err = el('p', { class: 'st-err', id: `${id}-err`, role: 'alert' });
-    const wrap = el('div', { class: `st-q st-${q.type}`, 'data-q': q.id });
+    const wrap = el('div', { class: `st-q st-${q.type}${q.half ? ' st-half' : ''}`, 'data-q': q.id });
 
     if (q.type === 'text' || q.type === 'email' || q.type === 'textarea') {
       const input = q.type === 'textarea'
@@ -114,22 +143,49 @@
       if (q.required) input.setAttribute('aria-required', 'true');
       input.value = state.answers[q.id] || '';
       input.addEventListener('input', () => { state.answers[q.id] = input.value; wrap.classList.remove('bad'); err.textContent = ''; save(); });
-      put(wrap, el('label', { for: id, class: 'st-label' }, q.label, req), help, input, err);
+      put(wrap, el('div', { class: 'st-label-row' }, el('label', { for: id, class: 'st-label' }, q.label, req), info), help, input, err);
+      return wrap;
+    }
+
+    const look = (q.type === 'single' || q.type === 'multi') ? lookOf(q) : '';
+    const otherLabel = q.otherLabel || 'Other';
+    if (look === 'select') {
+      const opts = q.options.map(opt);
+      // A choice to type your own answer sits at the top of the list.
+      const sel = el('select', { id },
+        el('option', { value: '', text: 'Choose' }),
+        q.other ? el('option', { value: OTHER, text: otherLabel }) : null,
+        opts.map((o) => el('option', { value: o.v, text: o.v })));
+      const otherBox = q.other ? el('input', { type: 'text', class: 'st-other', 'aria-label': `${q.label}: ${otherLabel.toLowerCase()}`, placeholder: q.otherPlaceholder || 'Please specify' }) : null;
+      sel.value = state.answers[q.id] || '';
+      const sync = () => { if (otherBox) otherBox.hidden = sel.value !== OTHER; };
+      sel.addEventListener('change', () => {
+        state.answers[q.id] = sel.value; sync(); save(); refreshShown(s);
+        if (sel.value === OTHER && otherBox) otherBox.focus();
+      });
+      if (otherBox) {
+        otherBox.value = state.other[q.id] || '';
+        otherBox.addEventListener('input', () => { state.other[q.id] = otherBox.value; save(); });
+      }
+      sync();
+      put(wrap, el('div', { class: 'st-label-row' }, el('label', { for: id, class: 'st-label' }, q.label, req), info), help, el('div', { class: 'st-select' }, sel), otherBox, err);
       return wrap;
     }
 
     if (q.type === 'single' || q.type === 'multi') {
       const multi = q.type === 'multi';
       const fs = el('fieldset', { 'aria-describedby': help ? `${id}-help` : null });
-      fs.append(el('legend', { class: 'st-label' }, q.label, req));
+      fs.append(el('legend', { class: 'st-label' }, q.label, req, info));
       if (help) fs.append(help);
-      const chips = el('div', { class: 'st-chips' });
       const opts = q.options.map(opt);
       if (q.other) opts.push({ v: OTHER });
-      const otherBox = q.other ? el('input', { type: 'text', class: 'st-other', 'aria-label': `${q.label}: other`, placeholder: 'Please specify' }) : null;
+      // Two columns of checkboxes when every answer is short, one column otherwise.
+      const cols = look === 'list' && multi && opts.length >= 6 && opts.every((o) => o.v.length <= 34) ? ' two' : '';
+      const chips = el('div', { class: look === 'pills' ? 'st-chips' : `st-opts${multi ? ' checks' : ' radios'}${cols}` });
+      const otherBox = q.other ? el('input', { type: 'text', class: 'st-other', 'aria-label': `${q.label}: other`, placeholder: q.otherPlaceholder || 'Please specify' }) : null;
       const sync = () => {
         const cur = values(q.id);
-        chips.querySelectorAll('input').forEach((i) => { i.checked = cur.includes(i.value); i.closest('.st-chip').classList.toggle('on', i.checked); });
+        chips.querySelectorAll('input').forEach((i) => { i.checked = cur.includes(i.value); i.closest('.st-pick').classList.toggle('on', i.checked); });
         if (otherBox) otherBox.hidden = !cur.includes(OTHER);
       };
       opts.forEach((o, i) => {
@@ -156,7 +212,10 @@
           chips.querySelectorAll('input').forEach((x) => { x.dataset.was = x.checked ? '1' : ''; });
           ev.stopPropagation();
         });
-        const label = el('label', { for: iid, class: 'st-chip' }, input, icon(CHECK, 'st-tick'), el('span', { text: o.v === OTHER ? 'Other' : o.v }));
+        const text = el('span', { text: o.v === OTHER ? otherLabel : o.v });
+        const label = look === 'pills'
+          ? el('label', { for: iid, class: 'st-chip st-pick' }, input, icon(CHECK, 'st-tick'), text)
+          : el('label', { for: iid, class: 'st-opt st-pick' }, input, el('span', { class: 'st-box', 'aria-hidden': 'true' }, multi ? icon(CHECK, 'st-box-tick') : null), text);
         chips.append(label);
       });
       fs.append(chips);
@@ -204,7 +263,7 @@
         state.answers[q.id].push([]); save(); draw();
         const inputs = rowsBox.querySelectorAll('.st-row:last-child input'); if (inputs[0]) inputs[0].focus();
       } }, icon(PLUS), q.addLabel || 'Add a row');
-      put(wrap, el('p', { class: 'st-label', text: q.label }), help, rowsBox, add);
+      put(wrap, el('div', { class: 'st-label-row' }, el('p', { class: 'st-label', text: q.label }), info), help, rowsBox, add);
       return wrap;
     }
     return wrap;
@@ -309,13 +368,7 @@
     let body;
     if (sentId) {
       body = el('div', { class: 'st-welcome-body' },
-        el('span', { class: 'st-badge', text: 'Submitted' }),
-        el('h2', { text: 'Thank you!' }),
-        el('p', { class: 'st-lead', text: 'We’ve received your answers and will reach out soon to schedule your setup session.' }),
-        sentId !== 'sent' ? el('p', { class: 'st-ref' }, 'Your reference number is ', el('strong', { text: sentId }), '.') : null,
-        el('div', { class: 'st-actions' },
-          el('button', { type: 'button', class: 'st-btn', onclick: printCopy }, 'Print or save as PDF'),
-          el('button', { type: 'button', class: 'st-link', onclick: () => { sentId = ''; state = fresh(); renderLanding(); } }, 'Submit for another core')));
+        ...thanks(el('button', { type: 'button', class: 'st-link', onclick: () => { sentId = ''; state = fresh(); renderLanding(); } }, 'Submit for another core')));
     } else {
       body = el('div', { class: 'st-welcome-body' },
         el('span', { class: 'st-badge', text: CFG.intro.minutes }),
@@ -374,7 +427,16 @@
     body.append(el('header', { class: 'st-sec-head' },
       el('span', { class: 'st-sec-num', 'aria-hidden': 'true', text: String(n) }),
       el('div', {}, el('h2', { text: s.title }), s.intro ? el('p', { text: s.intro }) : null)));
-    s.questions.forEach((q) => { const f = field(q, s); if (!matches(q.show)) f.hidden = true; body.append(f); });
+    let pair = null;
+    s.questions.forEach((q) => {
+      const f = field(q, s);
+      if (!matches(q.show)) f.hidden = true;
+      if (q.half) {
+        if (!pair) { pair = el('div', { class: 'st-pair' }); body.append(pair); }
+        pair.append(f);
+        if (pair.children.length === 2) pair = null;
+      } else { pair = null; body.append(f); }
+    });
     const nid = `notes-${s.id}`;
     const notes = el('textarea', { id: nid, rows: 2, placeholder: 'Optional' });
     notes.value = state.notes[s.id] || '';
@@ -453,6 +515,7 @@
           const text = asLine(a);
           push(q.talk.replace('{a}', text.length > 240 ? `${text.slice(0, 240)}…` : text));
         }
+        if (q.talkUnless && !values(q.id).some((v) => q.talkUnless.not.includes(v))) q.talkUnless.lines.forEach(push);
         if (q.options) {
           const picked = values(q.id);
           q.options.map(opt).forEach((o) => { if (o.talk && picked.includes(o.v)) push(o.talk); });
@@ -518,18 +581,30 @@
     document.body.append(a); a.click(); a.remove();
   }
 
+  // The thank-you card: what happens next, a link to book the setup call, and a copy.
+  function thanks(second) {
+    const b = CFG.booking;
+    return [
+      el('span', { class: 'st-badge', text: 'Submitted' }),
+      el('h2', { text: 'Thank you!' }),
+      el('p', { class: 'st-lead', text: b ? 'We’ve received your answers.' : 'We’ve received your answers and will reach out soon to schedule your setup session.' }),
+      sentId && sentId !== 'sent' ? el('p', { class: 'st-ref' }, 'Your reference number is ', el('strong', { text: sentId }), '.') : null,
+      b ? el('div', { class: 'st-book' },
+        el('h3', { text: b.heading }),
+        el('p', { text: b.line }),
+        el('a', { class: 'st-btn', href: b.url, target: '_blank', rel: 'noopener' }, b.button, icon(ARROW_R))) : null,
+      el('div', { class: 'st-actions' },
+        el('button', { type: 'button', class: `st-btn${b ? ' ghost' : ''}`, onclick: printCopy }, 'Print or save as PDF'),
+        second),
+    ];
+  }
+
   function renderDone() {
     stepsNav = null;
     root.replaceChildren(el('div', { class: 'st-welcome st-done st-in-dialog' },
       el('div', { class: 'st-welcome-art', html: CFG.mascots.celebrate }),
       el('div', { class: 'st-welcome-body' },
-        el('span', { class: 'st-badge', text: 'Submitted' }),
-        el('h2', { text: 'Thank you!' }),
-        el('p', { class: 'st-lead', text: 'We’ve received your answers and will reach out soon to schedule your setup session.' }),
-        sentId && sentId !== 'sent' ? el('p', { class: 'st-ref' }, 'Your reference number is ', el('strong', { text: sentId }), '.') : null,
-        el('div', { class: 'st-actions' },
-          el('button', { type: 'button', class: 'st-btn', onclick: printCopy }, 'Print or save as PDF'),
-          el('button', { type: 'button', class: 'st-link', onclick: closeForm }, 'Close')))));
+        ...thanks(el('button', { type: 'button', class: 'st-link', onclick: closeForm }, 'Close')))));
     focusHeading();
   }
 
