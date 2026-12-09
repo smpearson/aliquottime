@@ -249,6 +249,10 @@ export const SEARCH_JS = `// Help search: filters help/search.json as you type. 
 `;
 
 export const HELP_CSS = `
+/* A search result or link lands below the sticky top bar, and the setting it found is outlined. */
+main [id] { scroll-margin-top: 92px; }
+@media (max-width: 560px) { main [id] { scroll-margin-top: 136px; } }
+.setting:target { outline: 2px solid #F06292; outline-offset: 2px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .help-head .wrap { padding-bottom: 44px; }
 .crumbs { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
