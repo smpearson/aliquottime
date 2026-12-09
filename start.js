@@ -475,7 +475,7 @@
     if (sending) return;
     sending = true; lastError = '';
     btn.disabled = true; btn.classList.add('busy'); btn.firstChild.textContent = 'Sending';
-    status.textContent = 'Sending your answers…';
+    status.textContent = 'Sending your answers. This can take up to half a minute, so please keep this page open.';
     const body = JSON.stringify(payload(hp.value));
     try {
       // text/plain keeps this a simple request, so the browser sends it without a preflight.
@@ -483,7 +483,6 @@
       const j = await r.json();
       if (!j || !j.ok) throw new Error((j && j.error) || 'not sent');
       sentId = j.id || 'sent';
-      window.AT_LAST = body;
       forget();
       renderDone();
       if (scroller) scroller.scrollTo({ top: 0 });
