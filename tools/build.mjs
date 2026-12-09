@@ -90,7 +90,7 @@ function roadmapPage() {
       <div class="rm-top">
         <div><div class="rm-head"><span class="pill ${g.tone}">${esc(g.tag)}</span><h2 id="${g.id}-title">${esc(g.title)}</h2></div>
         <p class="sub">${esc(g.sub)}</p></div>
-        ${g.mascot ? mascotImg(g.mascot, '', 'rm-mascot') : ''}
+        ${g.mascot ? mascotImg(g.mascot, '', 'rm-mascot', '', 'left') : ''}
       </div>
       ${inner}
     </div>

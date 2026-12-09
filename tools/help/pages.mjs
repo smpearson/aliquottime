@@ -202,7 +202,7 @@ export function helpHome({ platform, guides }, settingsOut) {
       <div class="help-top">
         <div><h1>Help</h1>
         <p class="lede">How to book, train and run a core with aliquotTime, step by step, and what every setting does.</p></div>
-        ${mascotImg('support', '../', 'help-mascot')}
+        ${mascotImg('support', '../', 'help-mascot', '', 'left')}
       </div>
       <div class="search" role="search"><label for="q" class="vh">Search help</label><input id="q" type="search" placeholder="Search help, for example waitlist or cancellation" autocomplete="off"><ul id="results" class="results" hidden></ul></div>
     </div>
@@ -246,7 +246,7 @@ export const SEARCH_JS = `// Help search: filters help/search.json as you type. 
       if (!words.every((w) => t.includes(w) || x.includes(w))) return null;
       return [words.reduce((n, w) => n + (t.includes(w) ? 3 : 1), 0), i];
     }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 12);
-    list.innerHTML = hits.length ? hits.map(([, i]) => '<li><a href="' + esc(i.u) + '"><strong>' + esc(i.t) + '</strong><span>' + esc(i.s) + '</span></a></li>').join('') : '<li class="none">${mascotImg('search', '../')}<span>No matches. Try fewer or shorter words.</span></li>';
+    list.innerHTML = hits.length ? hits.map(([, i]) => '<li><a href="' + esc(i.u) + '"><strong>' + esc(i.t) + '</strong><span>' + esc(i.s) + '</span></a></li>').join('') : '<li class="none">${mascotImg('search', '../', '', '', 'right')}<span>No matches. Try fewer or shorter words.</span></li>';
     list.hidden = false;
   });
 })();
@@ -307,7 +307,7 @@ main [id] { scroll-margin-top: 92px; }
 .results .none .mascot { width: 64px; flex: none; }
 .results .none span { font-size: 15px; color: var(--muted); }
 .help-top { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.help-mascot { width: 150px; flex: none; margin: -24px 16px -12px 0; transform: scaleX(-1); } /* faces the heading */
+.help-mascot { width: 150px; flex: none; margin: -24px 16px -12px 0; }
 @media (max-width: 720px) { .help-mascot { width: 84px; margin: -8px 0 0; } }
 .walk .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
 .step { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
