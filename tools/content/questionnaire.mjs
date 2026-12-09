@@ -35,11 +35,11 @@ export const SECTIONS = [
       { id: 'role', type: 'single', label: 'Your role', other: true, options: ['Core director or manager', 'Staff scientist or operator', 'Lab manager', 'Faculty or PI', 'Finance or administration', 'IT'] },
       { id: 'org', type: 'text', label: 'Your organization', required: true, placeholder: 'University, institute or company', autocomplete: 'organization', half: true },
       { id: 'orgType', type: 'single', look: 'select', label: 'What kind of organization is it?', other: true, half: true, options: ['University or college', 'Research institute or nonprofit', 'Hospital or medical center', 'Company', 'Government lab'] },
-      { id: 'coreName', type: 'text', label: 'Core name', required: true, placeholder: 'For example, Flow Cytometry Core' },
-      { id: 'coreTypes', type: 'multi', label: 'What kind of core is it?', help: 'Select all that apply.', other: true, options: ['Flow cytometry', 'Genomics and sequencing', 'Single-cell', 'Spatial biology', 'Light microscopy and imaging', 'Electron microscopy or cryo-EM', 'Mass spectrometry and proteomics', 'Metabolomics', 'Histology and pathology', 'Bioinformatics', 'Structural biology', 'Antibody or protein production', 'Animal imaging', 'CRISPR and screening', 'Shared equipment'] },
+      { id: 'coreName', type: 'text', label: 'Facility name', required: true, placeholder: 'For example, Flow Cytometry Core' },
+      { id: 'coreTypes', type: 'multi', label: 'What kind of facility is it?', help: 'Select all that apply.', other: true, options: ['Flow cytometry', 'Genomics and sequencing', 'Single-cell', 'Spatial biology', 'Light microscopy and imaging', 'Electron microscopy or cryo-EM', 'Mass spectrometry and proteomics', 'Metabolomics', 'Histology and pathology', 'Bioinformatics', 'Structural biology', 'Antibody or protein production', 'Animal imaging', 'CRISPR and screening', 'Shared equipment'] },
       { id: 'instrumentCount', type: 'single', label: 'About how many instruments do you have?', options: ['None', '1 to 5', '6 to 15', '16 to 40', 'More than 40'] },
       { id: 'userCount', type: 'single', label: 'About how many users a year?', half: true, options: ['Fewer than 50', '50 to 200', '200 to 500', 'More than 500'] },
-      { id: 'staffCount', type: 'single', label: 'How many staff run the core?', half: true, options: ['Just me', '2 to 3', '4 to 10', 'More than 10'] },
+      { id: 'staffCount', type: 'single', label: 'How many staff run the facility?', half: true, options: ['Just me', '2 to 3', '4 to 10', 'More than 10'] },
     ],
   },
   {
@@ -267,18 +267,18 @@ export const SECTIONS = [
       { id: 'timeline', type: 'single', label: 'When would you like to start using aliquotTime?', options: ['Immediately (within a month)', '1 to 3 months', '3 to 6 months', '6 to 12 months', 'More than a year from now', 'Just exploring'] },
       { id: 'pain', type: 'textarea', label: 'What is your biggest challenge with managing the core today?', talk: 'The biggest challenge today: {a}' },
       { id: 'mustHaves', type: 'textarea', label: 'Are there any must-have features or requirements for your core?', talk: 'Must-haves: {a}' },
-      { id: 'meet', type: 'single', label: 'How would you prefer to meet?', info: 'After you submit, you can pick a time for the call.', options: ['Video call', 'In person', 'Either'] },
+      { id: 'meet', type: 'single', label: 'How would you prefer to meet?', info: 'After you submit, you can pick a time for the meeting.', options: ['Video call', 'In person', 'Either'] },
     ],
   },
 ];
 
 // The short "At a glance" list at the top of the summary: [label, question id].
-// The thank-you screen links here so a core can book its setup call straight away.
+// The thank-you screen links here so a core can book its setup meeting straight away.
 export const BOOKING = {
-  url: 'https://calendar.app.google/fwRTdTiwPuMLYZyg7',
-  heading: 'Book your setup call',
+  url: 'https://calendar.app.google/DxTv1hh5yMncfTmD9',
+  heading: 'Book your setup meeting',
   line: 'Pick a time to walk through your answers and set up aliquotTime together.',
-  button: 'Schedule your call',
+  button: 'Schedule your meeting',
 };
 
 export const GLANCE = [
