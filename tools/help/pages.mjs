@@ -208,7 +208,7 @@ export function helpHome({ platform, guides }, settingsOut) {
     </div>
   </section>
   <div class="wrap help-body">
-    ${users.length ? `<section id="using"><h2>Using aliquotTime</h2><div class="hgrid">${users.map((g) => card(`${g.id}.html`, g.title, g.who, platform.walks[g.id] ? '<span class="count">Walkthrough with pictures</span>' : '')).join('')}</div></section>` : ''}
+    ${users.length ? `<section id="using"><h2>Using aliquot<span class="name-time">Time</span></h2><div class="hgrid">${users.map((g) => card(`${g.id}.html`, g.title, g.who, platform.walks[g.id] ? '<span class="count">Walkthrough with pictures</span>' : '')).join('')}</div></section>` : ''}
     ${admins.length ? `<section id="running"><h2>Running a core</h2><div class="hgrid">${admins.map((g) => card(`${g.id}.html`, g.title, g.who)).join('')}</div></section>` : ''}
     <section id="settings"><h2>Core settings, one by one</h2><p class="sub">Every setting in <strong>Core settings</strong>, with what it does, its choices and its default. ${total} in all.</p>${groups}</section>
     <p class="version">Made from aliquotTime ${esc(platform.platform.version)}.</p>

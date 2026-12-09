@@ -130,7 +130,7 @@ function startPage() {
   const count = SECTIONS.reduce((n, s) => n + s.questions.length, 0);
   const body = `  <section class="page-head st-head">
     <div class="wrap">
-      <h1>${esc(INTRO.title)}</h1>
+      <h1>${esc(INTRO.title).replace("aliquotTime", "aliquot<span class=\"name-time\">Time</span>")}</h1>
       <p class="lede">${esc(INTRO.sub)}</p>
     </div>
   </section>
