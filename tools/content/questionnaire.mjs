@@ -17,7 +17,6 @@ export const INTRO = {
   sub: 'Tell us a bit about how your core runs so we can prepare for our setup session.',
   minutes: 'Takes 10–15 minutes',
   points: [
-    'Skip any question you’re not sure about.',
     'Your progress saves automatically on this device.',
     'Review all your answers on one page before submitting.',
   ],
