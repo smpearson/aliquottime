@@ -11,24 +11,21 @@
   const scroller = document.getElementById('st-scroll');
   const printArea = document.getElementById('start-print');
   if (!CFG || !root || !landing || !dialog) return;
-  const KEY = 'aliquottime-start-v1';
   const EXCLUSIVE = new Set(['None of these', 'No', 'Nothing', 'Nothing special', 'Nothing, start fresh', 'No approval is needed']);
   const OTHER = 'Other';
 
   // ---------- state ----------
   const fresh = () => ({ answers: {}, other: {}, notes: {}, at: '', startedAt: 0, seen: [] });
-  let state = load() || fresh();
+  // Answers live only in this page and are never stored in the browser. Clear what an
+  // earlier version of this form stored there.
+  let state = fresh();
+  try { localStorage.removeItem('aliquottime-start-v1'); } catch (e) { /* storage blocked */ }
   let sending = false;
   let sentId = '';
   let lastError = '';
 
-  function load() {
-    try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.answers ? s : null; } catch (e) { return null; }
-  }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: answers still live in the page */ }
-  }
-  function forget() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing saved */ } }
+  // Leaving or reloading the page loses unsent answers, so the browser asks first.
+  window.addEventListener('beforeunload', (ev) => { if (!sentId && hasAnswers()) { ev.preventDefault(); ev.returnValue = ''; } });
 
   // ---------- questions ----------
   const opt = (o) => (typeof o === 'string' ? { v: o } : o);
@@ -142,7 +139,7 @@
       if (help) input.setAttribute('aria-describedby', `${id}-help`);
       if (q.required) input.setAttribute('aria-required', 'true');
       input.value = state.answers[q.id] || '';
-      input.addEventListener('input', () => { state.answers[q.id] = input.value; wrap.classList.remove('bad'); err.textContent = ''; save(); });
+      input.addEventListener('input', () => { state.answers[q.id] = input.value; wrap.classList.remove('bad'); err.textContent = ''; });
       put(wrap, el('div', { class: 'st-label-row' }, el('label', { for: id, class: 'st-label' }, q.label, req), info), help, input, err);
       return wrap;
     }
@@ -160,12 +157,12 @@
       sel.value = state.answers[q.id] || '';
       const sync = () => { if (otherBox) otherBox.hidden = sel.value !== OTHER; };
       sel.addEventListener('change', () => {
-        state.answers[q.id] = sel.value; sync(); save(); refreshShown(s);
+        state.answers[q.id] = sel.value; sync(); refreshShown(s);
         if (sel.value === OTHER && otherBox) otherBox.focus();
       });
       if (otherBox) {
         otherBox.value = state.other[q.id] || '';
-        otherBox.addEventListener('input', () => { state.other[q.id] = otherBox.value; save(); });
+        otherBox.addEventListener('input', () => { state.other[q.id] = otherBox.value; });
       }
       sync();
       put(wrap, el('div', { class: 'st-label-row' }, el('label', { for: id, class: 'st-label' }, q.label, req), info), help, el('div', { class: 'st-select' }, sel), otherBox, err);
@@ -203,12 +200,12 @@
           } else {
             state.answers[q.id] = o.v;
           }
-          sync(); save(); refreshShown(s);
+          sync(); refreshShown(s);
           if (o.v === OTHER && input.checked && otherBox) otherBox.focus();
         });
         // A second click on a picked single choice clears it, so a question can be left blank again.
         if (!multi) input.addEventListener('click', (ev) => {
-          if (input.dataset.was === '1') { state.answers[q.id] = ''; input.checked = false; sync(); save(); refreshShown(s); }
+          if (input.dataset.was === '1') { state.answers[q.id] = ''; input.checked = false; sync(); refreshShown(s); }
           chips.querySelectorAll('input').forEach((x) => { x.dataset.was = x.checked ? '1' : ''; });
           ev.stopPropagation();
         });
@@ -221,7 +218,7 @@
       fs.append(chips);
       if (otherBox) {
         otherBox.value = state.other[q.id] || '';
-        otherBox.addEventListener('input', () => { state.other[q.id] = otherBox.value; save(); });
+        otherBox.addEventListener('input', () => { state.other[q.id] = otherBox.value; });
         fs.append(otherBox);
       }
       wrap.append(fs, err);
@@ -247,20 +244,20 @@
               input = el('input', { id: cid, type: 'text', placeholder: c.placeholder || '' });
             }
             input.value = row[ci] || '';
-            input.addEventListener(c.options ? 'change' : 'input', () => { state.answers[q.id][r][ci] = input.value; save(); });
+            input.addEventListener(c.options ? 'change' : 'input', () => { state.answers[q.id][r][ci] = input.value; });
             return el('div', { class: 'st-cell' }, lab, input);
           });
           const del = el('button', { type: 'button', class: 'st-del', 'aria-label': `Remove row ${r + 1}`, onclick: () => {
             state.answers[q.id].splice(r, 1);
             if (!state.answers[q.id].length) state.answers[q.id].push([]);
-            save(); draw();
+            draw();
           } }, icon(CROSS));
           rowsBox.append(el('div', { class: 'st-row' }, cells, del));
         });
       };
       draw();
       const add = el('button', { type: 'button', class: 'st-add', onclick: () => {
-        state.answers[q.id].push([]); save(); draw();
+        state.answers[q.id].push([]); draw();
         const inputs = rowsBox.querySelectorAll('.st-row:last-child input'); if (inputs[0]) inputs[0].focus();
       } }, icon(PLUS), q.addLabel || 'Add a row');
       put(wrap, el('div', { class: 'st-label-row' }, el('p', { class: 'st-label', text: q.label }), info), help, rowsBox, add);
@@ -337,9 +334,9 @@
     // Required answers on the first screens must be there before review.
     if (id === 'review') {
       const missing = sections().find((s) => shownQs(s).some((q) => q.required && !String(state.answers[q.id] || '').trim()));
-      if (missing && missing.id !== state.at) { state.at = missing.id; save(); render(); check(missing); return; }
+      if (missing && missing.id !== state.at) { state.at = missing.id; render(); check(missing); return; }
     }
-    state.at = id; save(); render();
+    state.at = id; render();
     focusHeading();
     if (scroller) scroller.scrollTo({ top: 0 });
   }
@@ -377,7 +374,7 @@
         el('ul', { class: 'st-points' }, CFG.intro.points.map((p) => el('li', {}, icon(CHECK), el('span', { text: p })))),
         el('div', { class: 'st-actions' },
           el('button', { type: 'button', class: 'st-btn big', id: 'st-open', 'aria-haspopup': 'dialog', onclick: openForm }, started ? 'Continue' : 'Start', icon(ARROW_R)),
-          started ? el('button', { type: 'button', class: 'st-link', onclick: () => { if (confirm('Clear your answers and start over?')) { forget(); state = fresh(); renderLanding(); } } }, 'Start over') : null),
+          started ? el('button', { type: 'button', class: 'st-link', onclick: () => { if (confirm('Clear your answers and start over?')) { state = fresh(); renderLanding(); } } }, 'Start over') : null),
         el('p', { class: 'st-privacy', text: CFG.intro.privacy }));
     }
     landing.replaceChildren(el('div', { class: `st-welcome${sentId ? ' st-done' : ''}` },
@@ -388,7 +385,7 @@
   function openForm() {
     if (!state.startedAt) state.startedAt = Date.now();
     if (!steps().includes(state.at)) state.at = firstOpen();
-    save();
+   
     render();
     document.documentElement.classList.add('st-locked');
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
@@ -440,7 +437,7 @@
     const nid = `notes-${s.id}`;
     const notes = el('textarea', { id: nid, rows: 2, placeholder: 'Optional' });
     notes.value = state.notes[s.id] || '';
-    notes.addEventListener('input', () => { state.notes[s.id] = notes.value; save(); });
+    notes.addEventListener('input', () => { state.notes[s.id] = notes.value; });
     body.append(el('div', { class: 'st-q st-notes' }, el('label', { for: nid, class: 'st-label', text: 'Additional notes' }), notes));
     const isLast = n === list.length;
     body.append(el('div', { class: 'st-nav' },
@@ -546,11 +543,10 @@
       const j = await r.json();
       if (!j || !j.ok) throw new Error((j && j.error) || 'not sent');
       sentId = j.id || 'sent';
-      forget();
       renderDone();
       if (scroller) scroller.scrollTo({ top: 0 });
     } catch (e) {
-      lastError = 'Something went wrong. Check your connection and try again. Your answers are still saved on this device.';
+      lastError = 'Something went wrong. Check your connection and try again.';
       status.textContent = lastError;
       btn.disabled = false; btn.classList.remove('busy'); btn.firstChild.textContent = 'Try again';
       if (!root.querySelector('.st-dl')) status.after(el('button', { type: 'button', class: 'st-link st-dl', onclick: download }, 'Download answers'));

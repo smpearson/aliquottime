@@ -41,8 +41,7 @@ html.st-locked { overflow: hidden; }
 .st-dlg-bar { flex: none; display: flex; align-items: center; gap: 18px; padding: 14px 18px 14px 26px; background: #fff; border-bottom: 1px solid var(--line); }
 .st-dlg-logo { display: inline-flex; }
 .st-dlg-title { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; color: var(--ink); padding-left: 18px; border-left: 1px solid var(--line); }
-.st-dlg-saved { margin-left: auto; font-size: 13.5px; color: var(--muted); }
-.st-close { flex: none; width: 42px; height: 42px; border-radius: 12px; border: 0; background: var(--soft); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.st-close { flex: none; margin-left: auto; width: 42px; height: 42px; border-radius: 12px; border: 0; background: var(--soft); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .st-close:hover { background: var(--tint); }
 .st-close svg { width: 20px; height: 20px; }
 .st-close:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
@@ -156,7 +155,7 @@ html.st-locked { overflow: hidden; }
 @media (max-width: 720px) {
   .st-dialog { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; }
   .st-dlg-bar { padding: 10px 12px 10px 16px; gap: 12px; }
-  .st-dlg-logo, .st-dlg-saved { display: none; }
+  .st-dlg-logo { display: none; }
   .st-dlg-title { padding-left: 0; border-left: 0; }
   .st-close { margin-left: auto; }
   .st-dlg-body { padding: 14px 12px 28px; }
@@ -232,5 +231,3 @@ legend.st-label { position: relative; width: 100%; }
 .st-book p { margin: 0 0 16px; color: var(--text); }
 a.st-btn { text-decoration: none; }
 a.st-btn:hover { color: #fff; }
-/* nothing is saved once the answers are sent */
-dialog:has(.st-in-dialog) .st-dlg-saved { visibility: hidden; }
