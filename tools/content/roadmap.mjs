@@ -3,6 +3,7 @@
 //   plan §n    = the platform's roadmap plan (kept privately), section n
 // "Recently built" is merged into the beta branch; "Being built" is on an open release branch.
 // No dates, and nothing about IP, contracts, IT or named people.
+// mascot: the armadillo pose beside each group's heading (tools/content/mascot.mjs).
 
 export const intro = {
   title: 'Roadmap',
@@ -18,6 +19,7 @@ export const intro = {
 export const groups = [
   {
     id: 'now',
+    mascot: 'check',
     title: 'Available now',
     tag: 'In beta',
     tone: 'now',
@@ -33,6 +35,7 @@ export const groups = [
   },
   {
     id: 'recent',
+    mascot: 'celebrate',
     title: 'Recently built',
     tag: 'Built',
     tone: 'built',
@@ -55,6 +58,7 @@ export const groups = [
   },
   {
     id: 'building',
+    mascot: 'schedule',
     title: 'Being built',
     tag: 'In progress',
     tone: 'building',
@@ -66,6 +70,7 @@ export const groups = [
   },
   {
     id: 'planned',
+    mascot: 'idea',
     title: 'Planned',
     tag: 'Planned',
     tone: 'planned',
@@ -106,6 +111,7 @@ export const groups = [
   },
   {
     id: 'later',
+    mascot: 'wave',
     title: 'Later',
     tag: 'Later',
     tone: 'later',

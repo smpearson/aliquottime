@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as roadmap from './content/roadmap.mjs';
+import { mascotImg } from './content/mascot.mjs';
 import * as help from './help/pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -86,8 +87,11 @@ function roadmapPage() {
       : g.sections.map(([h, list]) => `<h3 class="rm-sub">${esc(h)}</h3><ul class="rm-list">${list.map(item).join('')}</ul>`).join('');
     return `  <section class="block rm-group ${g.tone}" id="${g.id}" aria-labelledby="${g.id}-title">
     <div class="wrap">
-      <div class="rm-head"><span class="pill ${g.tone}">${esc(g.tag)}</span><h2 id="${g.id}-title">${esc(g.title)}</h2></div>
-      <p class="sub">${esc(g.sub)}</p>
+      <div class="rm-top">
+        <div><div class="rm-head"><span class="pill ${g.tone}">${esc(g.tag)}</span><h2 id="${g.id}-title">${esc(g.title)}</h2></div>
+        <p class="sub">${esc(g.sub)}</p></div>
+        ${g.mascot ? mascotImg(g.mascot, '', 'rm-mascot') : ''}
+      </div>
       ${inner}
     </div>
   </section>`;
@@ -137,6 +141,8 @@ nav a[aria-current="page"] { color: var(--moss); font-weight: 600; box-shadow: i
 .rm-group { border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
 section.block.rm-group { padding: 64px 0; }
 .rm-group.building { background: var(--soft); }
+.rm-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 4px; }
+.rm-mascot { width: 104px; flex: none; margin: -18px 12px 0 0; }
 .rm-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
 .rm-head h2 { margin: 0 !important; }
 section.block.rm-group p.sub { margin-bottom: 28px; }
@@ -157,6 +163,7 @@ section.block.rm-group p.sub { margin-bottom: 28px; }
   .page-head p.lede { font-size: 18px; }
   .rm-list, .rm-order { grid-template-columns: 1fr; gap: 12px; }
   section.block.rm-group { padding: 48px 0; }
+  .rm-mascot { width: 72px; margin: -8px 0 0; }
 }
 @media (max-width: 560px) {
   header.top .wrap { height: auto; flex-wrap: wrap; padding-top: 12px; padding-bottom: 10px; row-gap: 8px; }

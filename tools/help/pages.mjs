@@ -4,6 +4,7 @@
 // (headings such as "Choices", "Default") and the made-up-data note are this file's words.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { mascotImg } from '../content/mascot.mjs';
 
 const ROOT = join(new URL('.', import.meta.url).pathname, '..', '..');
 const data = (f) => {
@@ -198,8 +199,11 @@ export function helpHome({ platform, guides }, settingsOut) {
     desc: 'How to use aliquotTime: guides, walkthroughs and every setting.',
     body: `  <section class="page-head help-head">
     <div class="wrap">
-      <h1>Help</h1>
-      <p class="lede">How to book, train and run a core with aliquotTime, step by step, and what every setting does.</p>
+      <div class="help-top">
+        <div><h1>Help</h1>
+        <p class="lede">How to book, train and run a core with aliquotTime, step by step, and what every setting does.</p></div>
+        ${mascotImg('support', '../', 'help-mascot')}
+      </div>
       <div class="search" role="search"><label for="q" class="vh">Search help</label><input id="q" type="search" placeholder="Search help, for example waitlist or cancellation" autocomplete="off"><ul id="results" class="results" hidden></ul></div>
     </div>
   </section>
@@ -242,7 +246,7 @@ export const SEARCH_JS = `// Help search: filters help/search.json as you type. 
       if (!words.every((w) => t.includes(w) || x.includes(w))) return null;
       return [words.reduce((n, w) => n + (t.includes(w) ? 3 : 1), 0), i];
     }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 12);
-    list.innerHTML = hits.length ? hits.map(([, i]) => '<li><a href="' + esc(i.u) + '"><strong>' + esc(i.t) + '</strong><span>' + esc(i.s) + '</span></a></li>').join('') : '<li class="none">No matches.</li>';
+    list.innerHTML = hits.length ? hits.map(([, i]) => '<li><a href="' + esc(i.u) + '"><strong>' + esc(i.t) + '</strong><span>' + esc(i.s) + '</span></a></li>').join('') : '<li class="none">${mascotImg('search', '../')}<span>No matches. Try fewer or shorter words.</span></li>';
     list.hidden = false;
   });
 })();
@@ -299,7 +303,12 @@ main [id] { scroll-margin-top: 92px; }
 .results a { display: flex; flex-direction: column; text-decoration: none; padding: 9px 12px; border-radius: 10px; color: var(--ink); }
 .results a:hover, .results a:focus { background: var(--soft); }
 .results span { font-size: 13.5px; color: var(--muted); }
-.results .none { padding: 9px 12px; color: var(--muted); }
+.results .none { padding: 9px 12px; color: var(--muted); display: flex; align-items: center; gap: 14px; }
+.results .none .mascot { width: 64px; flex: none; }
+.results .none span { font-size: 15px; color: var(--muted); }
+.help-top { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.help-mascot { width: 150px; flex: none; margin: -24px 16px -12px 0; }
+@media (max-width: 720px) { .help-mascot { width: 84px; margin: -8px 0 0; } }
 .walk .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
 .step { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
 .step-text { display: flex; gap: 14px; }

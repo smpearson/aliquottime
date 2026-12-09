@@ -36,6 +36,18 @@ section.block p.sub { margin: 0 0 40px; color: var(--muted); font-size: 18px; ma
 .cores { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .cores li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; font-weight: 500; color: var(--ink); }
 .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--rose); flex: none; }
+.mascot { display: block; height: auto; }
+.nf-mascot { width: 170px; margin: 0 auto 18px; }
+.spotlight { padding-top: 16px; }
+.spot-row { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 40px; align-items: center; max-width: 920px; margin: 0 auto; }
+.spot-box { position: relative; background: var(--tint); border-radius: 22px; padding: 34px 36px 32px; }
+.spot-box::after { content: ''; position: absolute; right: -13px; top: 44%; width: 28px; height: 28px; background: var(--tint); border-radius: 4px; transform: translateY(-50%) rotate(45deg); }
+section.block .spot-box h2 { margin-bottom: 12px; }
+.spot-box p { margin: 0 0 20px; font-size: 18px; line-height: 1.6; color: var(--text); }
+.spot-link { font-weight: 600; color: var(--moss); text-decoration: none; }
+.spot-link:hover { text-decoration: underline; }
+.spot-link:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+.spot-art img { display: block; width: 100%; height: auto; }
 footer { padding: 40px 0 56px; }
 footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
 @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .status .row { grid-template-columns: 1fr; gap: 28px; } }
@@ -50,6 +62,11 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   section.block { padding: 60px 0; }
   section.block h2 { font-size: 28px; }
   .grid { grid-template-columns: 1fr; gap: 14px; }
+  .spot-row { grid-template-columns: 1fr; gap: 26px; }
+  .spot-box { padding: 26px 24px 24px; }
+  .spot-box p { font-size: 17px; }
+  .spot-box::after { right: auto; top: auto; left: 50%; bottom: -13px; transform: translateX(-50%) rotate(45deg); }
+  .spot-art { width: 190px; margin: 0 auto; }
 }
 @media (max-width: 420px) { nav ul { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -76,6 +93,8 @@ nav a[aria-current="page"] { color: var(--moss); font-weight: 600; box-shadow: i
 .rm-group { border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
 section.block.rm-group { padding: 64px 0; }
 .rm-group.building { background: var(--soft); }
+.rm-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 4px; }
+.rm-mascot { width: 104px; flex: none; margin: -18px 12px 0 0; }
 .rm-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
 .rm-head h2 { margin: 0 !important; }
 section.block.rm-group p.sub { margin-bottom: 28px; }
@@ -96,6 +115,7 @@ section.block.rm-group p.sub { margin-bottom: 28px; }
   .page-head p.lede { font-size: 18px; }
   .rm-list, .rm-order { grid-template-columns: 1fr; gap: 12px; }
   section.block.rm-group { padding: 48px 0; }
+  .rm-mascot { width: 72px; margin: -8px 0 0; }
 }
 @media (max-width: 560px) {
   header.top .wrap { height: auto; flex-wrap: wrap; padding-top: 12px; padding-bottom: 10px; row-gap: 8px; }
@@ -151,7 +171,12 @@ main [id] { scroll-margin-top: 92px; }
 .results a { display: flex; flex-direction: column; text-decoration: none; padding: 9px 12px; border-radius: 10px; color: var(--ink); }
 .results a:hover, .results a:focus { background: var(--soft); }
 .results span { font-size: 13.5px; color: var(--muted); }
-.results .none { padding: 9px 12px; color: var(--muted); }
+.results .none { padding: 9px 12px; color: var(--muted); display: flex; align-items: center; gap: 14px; }
+.results .none .mascot { width: 64px; flex: none; }
+.results .none span { font-size: 15px; color: var(--muted); }
+.help-top { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.help-mascot { width: 150px; flex: none; margin: -24px 16px -12px 0; }
+@media (max-width: 720px) { .help-mascot { width: 84px; margin: -8px 0 0; } }
 .walk .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
 .step { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
 .step-text { display: flex; gap: 14px; }
