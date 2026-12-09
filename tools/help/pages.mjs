@@ -307,7 +307,7 @@ main [id] { scroll-margin-top: 92px; }
 .results .none .mascot { width: 64px; flex: none; }
 .results .none span { font-size: 15px; color: var(--muted); }
 .help-top { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.help-mascot { width: 150px; flex: none; margin: -24px 16px -12px 0; }
+.help-mascot { width: 150px; flex: none; margin: -24px 16px -12px 0; transform: scaleX(-1); } /* faces the heading */
 @media (max-width: 720px) { .help-mascot { width: 84px; margin: -8px 0 0; } }
 .walk .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
 .step { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
