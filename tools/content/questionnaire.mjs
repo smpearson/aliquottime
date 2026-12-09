@@ -14,14 +14,14 @@ export const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwJzthr9kj-FfTG
 
 export const INTRO = {
   title: 'Set up aliquotTime for your core',
-  sub: 'Tell us how your core runs today, and we will come to the first meeting ready to set it up with you.',
-  minutes: 'About 10 to 15 minutes',
+  sub: 'Tell us a bit about how your core runs so we can prepare for our setup session.',
+  minutes: 'Takes 10–15 minutes',
   points: [
-    'Skip anything you are not sure about. We will go through it together when we meet.',
-    'Your answers save on this device as you go, so you can stop and come back.',
-    'You will see everything on one page before you send it.',
+    'Skip any question you’re not sure about.',
+    'Your progress saves automatically on this device.',
+    'Review all your answers on one page before submitting.',
   ],
-  privacy: 'Your answers are used only to plan your setup and are not shared.',
+  privacy: 'Your answers are private and only used to prepare your setup.',
 };
 
 
@@ -30,7 +30,6 @@ export const SECTIONS = [
   {
     id: 'you',
     title: 'About you',
-    intro: 'So we know who to follow up with.',
     questions: [
       { id: 'name', type: 'text', label: 'Your name', required: true, autocomplete: 'name' },
       { id: 'email', type: 'email', label: 'Your work email', required: true, autocomplete: 'email' },
@@ -42,10 +41,9 @@ export const SECTIONS = [
   {
     id: 'core',
     title: 'Your core',
-    intro: 'The size and shape of the core.',
     questions: [
       { id: 'coreName', type: 'text', label: 'Core name', required: true, placeholder: 'For example, Flow Cytometry Core' },
-      { id: 'coreTypes', type: 'multi', label: 'What kind of core is it?', help: 'Pick all that apply.', other: true, options: ['Flow cytometry', 'Genomics and sequencing', 'Single-cell', 'Spatial biology', 'Light microscopy and imaging', 'Electron microscopy or cryo-EM', 'Mass spectrometry and proteomics', 'Metabolomics', 'Histology and pathology', 'Bioinformatics', 'Structural biology', 'Antibody or protein production', 'Animal imaging', 'CRISPR and screening', 'Shared equipment'] },
+      { id: 'coreTypes', type: 'multi', label: 'What kind of core is it?', help: 'Select all that apply.', other: true, options: ['Flow cytometry', 'Genomics and sequencing', 'Single-cell', 'Spatial biology', 'Light microscopy and imaging', 'Electron microscopy or cryo-EM', 'Mass spectrometry and proteomics', 'Metabolomics', 'Histology and pathology', 'Bioinformatics', 'Structural biology', 'Antibody or protein production', 'Animal imaging', 'CRISPR and screening', 'Shared equipment'] },
       { id: 'instrumentCount', type: 'single', label: 'About how many instruments or services can users book or request?', options: ['1 to 5', '6 to 15', '16 to 40', 'More than 40'] },
       { id: 'userCount', type: 'single', label: 'About how many users a year?', options: ['Fewer than 50', '50 to 200', '200 to 500', 'More than 500'] },
       { id: 'staffCount', type: 'single', label: 'How many staff run the core?', options: ['Just me', '2 to 3', '4 to 10', 'More than 10'] },
@@ -60,9 +58,8 @@ export const SECTIONS = [
   {
     id: 'services',
     title: 'What users book or request',
-    intro: 'Instrument time, staff-run work, or both.',
     questions: [
-      { id: 'modes', type: 'multi', label: 'What do users do with the core?', help: 'Pick all that apply.', options: [
+      { id: 'modes', type: 'multi', label: 'What do users do with the core?', help: 'Select all that apply.', options: [
         'Book an instrument and run it themselves',
         { v: 'Book an instrument with staff help', talk: 'Assisted sessions: which instruments, and how staff time is charged.' },
         { v: 'Drop off samples for staff to run', talk: 'Drop-off work: the steps from a request to results.' },
@@ -71,7 +68,7 @@ export const SECTIONS = [
         'Book a room, bench or computer',
         { v: 'Borrow equipment', talk: 'Lending equipment: how it goes out and comes back.' },
       ] },
-      { id: 'instruments', type: 'table', label: 'Your main instruments or services', help: 'Add as many as you like. A rough list is fine.', addLabel: 'Add another', cols: [
+      { id: 'instruments', type: 'table', label: 'Your main instruments or services', help: 'Add as many as you’d like. A rough list is fine.', addLabel: 'Add another', cols: [
         { label: 'Name', placeholder: 'Instrument or service' },
         { label: 'Kind', placeholder: 'For example, sorter' },
         { label: 'How it is used', options: ['Self-service', 'Assisted', 'Staff-run', 'Drop-off', 'A mix'] },
@@ -86,16 +83,15 @@ export const SECTIONS = [
         'Regular maintenance or calibration',
         'None of these',
       ] },
-      { id: 'linked', type: 'single', label: 'Do some bookings need more than one thing at once?', help: 'For example, an instrument with a room or a staff member.', options: [{ v: 'Yes', talk: 'Linked bookings: which instruments, rooms or staff go together.' }, 'No'] },
+      { id: 'linked', type: 'single', label: 'Do some bookings need more than one thing at once?', help: 'For example, an instrument paired with a room or staff member.', options: [{ v: 'Yes', talk: 'Linked bookings: which instruments, rooms or staff go together.' }, 'No'] },
     ],
   },
   {
     id: 'booking',
     title: 'How booking works today',
-    intro: 'The tools and rules you use now.',
     questions: [
       { id: 'currentTools', type: 'multi', label: 'What do you use today to take bookings or requests?', other: true, talk: 'Moving over from {a}: what to bring across and what to leave.', options: ['Google Calendar', 'Outlook or Microsoft calendars', 'iLab', 'PPMS', 'FOM', 'Calpendo', 'QReserve', 'Infinity X', 'A spreadsheet', 'A paper sign-up sheet', 'Email, Slack or Teams messages'] },
-      { id: 'rules', type: 'multi', label: 'Which booking rules do you use?', help: 'Pick all that apply.', options: [
+      { id: 'rules', type: 'multi', label: 'Which booking rules do you use?', help: 'Select all that apply.', options: [
         'Longest booking allowed',
         'How far ahead users can book',
         { v: 'Approval for some bookings', talk: 'Which bookings need approval, and who approves them.' },
@@ -118,7 +114,6 @@ export const SECTIONS = [
   {
     id: 'service',
     title: 'Samples and service work',
-    intro: 'For work your staff run for users.',
     show: { q: 'modes', any: ['Drop off samples for staff to run', 'Ask for a project or consultation'] },
     questions: [
       { id: 'intake', type: 'multi', label: 'How do requests come in?', other: true, options: ['An online form', 'Email', 'A ticket system', 'A LIMS', 'A spreadsheet', 'In person'] },
@@ -139,7 +134,7 @@ export const SECTIONS = [
         { v: 'A weekly drop-off cutoff', talk: 'Drop-off cutoffs: the day and time, and what happens to late samples.' },
       ] },
       { id: 'fixRate', type: 'single', label: 'How often do requests need fixing before work can start?', options: ['Rarely', 'Sometimes', { v: 'Often', talk: 'Requests that need fixing: the most common mistakes, so the form can catch them.' }] },
-      { id: 'handoff', type: 'single', label: 'Does some work pass on to another core or team?', help: 'For example, samples prepared here and sequenced somewhere else.', options: [{ v: 'Yes', talk: 'Hand-offs to other cores: what passes between them and who charges for what.' }, 'No'] },
+      { id: 'handoff', type: 'single', label: 'Does some work pass on to another core or team?', help: 'For example, samples prepped here and sequenced elsewhere.', options: [{ v: 'Yes', talk: 'Hand-offs to other cores: what passes between them and who charges for what.' }, 'No'] },
       { id: 'tracking', type: 'multi', label: 'What do you track for each request?', options: ['A status users can see', 'An expected finish date', 'When samples are dropped off', 'Sample barcodes or labels', 'Where samples are stored', 'A QC report'] },
       { id: 'delivery', type: 'multi', label: 'How do results go back to users?', other: true, options: ['A shared drive or server', 'A cloud bucket or vendor cloud', 'Globus or another transfer tool', 'Email', 'A download link', 'Pickup in person'] },
       { id: 'retention', type: 'single', label: 'How long do you keep users’ data?', options: ['Less than 30 days', '30 to 90 days', 'Up to a year', 'More than a year', 'We do not keep it', 'Not sure'] },
@@ -148,7 +143,6 @@ export const SECTIONS = [
   {
     id: 'training',
     title: 'Training and access',
-    intro: 'What users need before they can book.',
     questions: [
       { id: 'trainingNeeded', type: 'single', label: 'Do users need training before they book?', options: ['No', 'Yes, for some instruments', 'Yes, for every instrument'] },
       { id: 'trainingKinds', type: 'multi', label: 'What does training include?', show: { q: 'trainingNeeded', not: ['No'] }, other: true, options: ['An online course', 'In-person training', 'A hands-on sign-off', 'A number of assisted sessions', 'Safety training, such as biosafety or lasers', 'A quiz or exam', 'A yearly refresher'] },
@@ -161,10 +155,9 @@ export const SECTIONS = [
   {
     id: 'billing',
     title: 'Charges and billing',
-    intro: 'What is charged, who pays and where the charges go.',
     questions: [
       { id: 'charges', type: 'single', label: 'Does the core charge for its work?', options: ['Yes', 'Only for some things', 'No'] },
-      { id: 'chargedFor', type: 'multi', label: 'What is charged?', help: 'Pick all that apply.', show: { q: 'charges', not: ['No'] }, other: true, options: ['Instrument hours', 'Staff or assisted hours', 'Per sample', 'Per run, lane, flow cell or chip', 'Consumables and kits', 'Setup or cleaning fees', 'Training', 'Data storage', 'Analysis hours', 'Compute hours', 'Per day, such as per cage per day', 'Late cancellations or no-shows'] },
+      { id: 'chargedFor', type: 'multi', label: 'What is charged?', help: 'Select all that apply.', show: { q: 'charges', not: ['No'] }, other: true, options: ['Instrument hours', 'Staff or assisted hours', 'Per sample', 'Per run, lane, flow cell or chip', 'Consumables and kits', 'Setup or cleaning fees', 'Training', 'Data storage', 'Analysis hours', 'Compute hours', 'Per day, such as per cage per day', 'Late cancellations or no-shows'] },
       { id: 'rates', type: 'multi', label: 'How do rates differ?', show: { q: 'charges', not: ['No'] }, options: [
         'One rate for everyone',
         'Internal, outside academic and company rates',
@@ -213,14 +206,13 @@ export const SECTIONS = [
       ] },
       { id: 'downtimeCharge', type: 'single', label: 'If an instrument breaks during a booking, what happens to the charge?', show: { q: 'charges', not: ['No'] }, options: ['It is not charged', { v: 'A manager decides', talk: 'Charges when an instrument breaks: who decides, and how it is recorded.' }, 'It is still charged', 'Not sure'] },
       { id: 'cadence', type: 'single', label: 'How often do you bill?', show: { q: 'charges', not: ['No'] }, other: true, options: ['Monthly', 'Quarterly', 'When each job is done'] },
-      { id: 'finance', type: 'multi', label: 'Where do the charges go?', show: { q: 'charges', not: ['No'] }, other: true, help: 'If it goes straight into a finance system, name it under Other.', talk: 'The finance export: where it goes ({a}) and the columns finance needs.', options: ['A file finance uploads', 'Invoices we send', 'Straight into a finance system'] },
+      { id: 'finance', type: 'multi', label: 'Where do the charges go?', show: { q: 'charges', not: ['No'] }, other: true, help: 'If it exports directly to a finance system, select Other and name it.', talk: 'The finance export: where it goes ({a}) and the columns finance needs.', options: ['A file finance uploads', 'Invoices we send', 'Straight into a finance system'] },
       { id: 'review', type: 'multi', label: 'What happens before charges go out?', show: { q: 'charges', not: ['No'] }, options: ['We check every charge', 'Labs get a statement to check', { v: 'Charges lock on a set day each month', talk: 'Month close: the day charges lock, and how late changes are handled.' }, { v: 'Corrections are made after the month closes', talk: 'Corrections after the month closes: how they are made and recorded.' }] },
     ],
   },
   {
     id: 'people',
     title: 'Users and sign-in',
-    intro: 'Accounts, labs and who can do what.',
     questions: [
       { id: 'signIn', type: 'single', label: 'How do users sign in to your organization’s apps?', other: true, talk: 'Sign-in with {a}: what IT needs to approve.', options: ['Google', 'Microsoft', 'Another single sign-on', 'Not sure'] },
       { id: 'outsideAccounts', type: 'single', label: 'Do outside users need accounts?', options: [{ v: 'Yes', talk: 'Accounts for outside users: how they sign in.' }, 'No'] },
@@ -239,7 +231,6 @@ export const SECTIONS = [
   {
     id: 'ops',
     title: 'Instruments, reports and messages',
-    intro: 'Keeping instruments running and everyone informed.',
     questions: [
       { id: 'maintenance', type: 'multi', label: 'What do you keep track of for instruments?', options: [
         { v: 'Service contracts and renewal dates', talk: 'Service contracts: which instruments, and when each one renews.' },
@@ -278,7 +269,7 @@ export const SECTIONS = [
   {
     id: 'setup',
     title: 'Getting set up',
-    intro: 'Timing, the look and how we meet.',
+    intro: 'Tell us your timeline, branding preferences, and when you’d like to meet.',
     questions: [
       { id: 'calendars', type: 'single', label: 'Where should bookings live?', options: ['Google Calendar', { v: 'Microsoft Outlook', talk: 'Bookings in Microsoft Outlook: what that needs.' }, { v: 'In aliquotTime only', talk: 'Bookings kept in aliquotTime only, without an outside calendar.' }, 'Not sure'] },
       { id: 'look', type: 'single', label: 'How should it look?', options: [{ v: 'Our own logo and colors', talk: 'Their logo and colors.' }, 'The aliquotTime look is fine', 'Decide later'] },

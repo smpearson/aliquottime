@@ -126,7 +126,7 @@
       const chips = el('div', { class: 'st-chips' });
       const opts = q.options.map(opt);
       if (q.other) opts.push({ v: OTHER });
-      const otherBox = q.other ? el('input', { type: 'text', class: 'st-other', 'aria-label': `${q.label}: other`, placeholder: 'Type your answer' }) : null;
+      const otherBox = q.other ? el('input', { type: 'text', class: 'st-other', 'aria-label': `${q.label}: other`, placeholder: 'Please specify' }) : null;
       const sync = () => {
         const cur = values(q.id);
         chips.querySelectorAll('input').forEach((i) => { i.checked = cur.includes(i.value); i.closest('.st-chip').classList.toggle('on', i.checked); });
@@ -231,7 +231,7 @@
       const v = String(state.answers[q.id] || '').trim();
       let msg = '';
       if (q.required && !v) msg = `Add ${q.label.toLowerCase().replace(/^your /, 'your ')} to go on.`;
-      else if (q.type === 'email' && v && !EMAIL.test(v)) msg = 'Check the email address.';
+      else if (q.type === 'email' && v && !EMAIL.test(v)) msg = 'Enter a valid email address.';
       const e = n.querySelector('.st-err');
       n.classList.toggle('bad', !!msg);
       if (e) e.textContent = msg;
@@ -259,14 +259,14 @@
         el('span', { class: 'st-step-t', text: s.title }));
       return el('li', {}, b);
     }), el('li', {}, el('button', { type: 'button', class: `st-step${at === 'review' ? ' cur' : ''}`, onclick: () => go('review'), 'aria-current': at === 'review' ? 'step' : null },
-      el('span', { class: 'st-num', 'aria-hidden': 'true' }, String(list.length + 1)), el('span', { class: 'st-step-t', text: 'Check and send' })))));
+      el('span', { class: 'st-num', 'aria-hidden': 'true' }, String(list.length + 1)), el('span', { class: 'st-step-t', text: 'Review and submit' })))));
     const bar = root.querySelector('.st-bar i');
     if (bar) {
       const total = list.length + 1;
       const pos = at === 'review' ? total : Math.max(0, idx + 1);
       bar.style.width = `${Math.round((pos / total) * 100)}%`;
       const t = root.querySelector('.st-bar-t');
-      if (t) t.textContent = at === 'review' ? 'Last step' : `Step ${pos} of ${total}`;
+      if (t) t.textContent = at === 'review' ? 'Final step' : `Step ${pos} of ${total}`;
     }
   }
 
@@ -309,21 +309,21 @@
     let body;
     if (sentId) {
       body = el('div', { class: 'st-welcome-body' },
-        el('span', { class: 'st-badge', text: 'Sent' }),
+        el('span', { class: 'st-badge', text: 'Submitted' }),
         el('h2', { text: 'Thank you!' }),
-        el('p', { class: 'st-lead', text: 'Your answers are in. We will be in touch to set up a time to walk through your core together.' }),
-        sentId !== 'sent' ? el('p', { class: 'st-ref' }, 'Your reference is ', el('strong', { text: sentId }), '.') : null,
+        el('p', { class: 'st-lead', text: 'We’ve received your answers and will reach out soon to schedule your setup session.' }),
+        sentId !== 'sent' ? el('p', { class: 'st-ref' }, 'Your reference number is ', el('strong', { text: sentId }), '.') : null,
         el('div', { class: 'st-actions' },
-          el('button', { type: 'button', class: 'st-btn', onclick: printCopy }, 'Print or save a copy'),
-          el('button', { type: 'button', class: 'st-link', onclick: () => { sentId = ''; state = fresh(); renderLanding(); } }, 'Fill it in for another core')));
+          el('button', { type: 'button', class: 'st-btn', onclick: printCopy }, 'Print or save as PDF'),
+          el('button', { type: 'button', class: 'st-link', onclick: () => { sentId = ''; state = fresh(); renderLanding(); } }, 'Submit for another core')));
     } else {
       body = el('div', { class: 'st-welcome-body' },
         el('span', { class: 'st-badge', text: CFG.intro.minutes }),
         el('h2', { text: started ? 'Welcome back' : 'Before we meet' }),
-        el('p', { class: 'st-lead', text: started ? 'Your answers are saved on this device. Pick up where you left off.' : 'A few questions about how your core works, so the first meeting starts with your setup, not a blank page.' }),
+        el('p', { class: 'st-lead', text: started ? 'Pick up where you left off.' : 'Answer what you can now. We’ll go through the rest together when we meet.' }),
         el('ul', { class: 'st-points' }, CFG.intro.points.map((p) => el('li', {}, icon(CHECK), el('span', { text: p })))),
         el('div', { class: 'st-actions' },
-          el('button', { type: 'button', class: 'st-btn big', id: 'st-open', 'aria-haspopup': 'dialog', onclick: openForm }, started ? 'Continue the setup form' : 'Open the setup form', icon(ARROW_R)),
+          el('button', { type: 'button', class: 'st-btn big', id: 'st-open', 'aria-haspopup': 'dialog', onclick: openForm }, started ? 'Continue' : 'Start', icon(ARROW_R)),
           started ? el('button', { type: 'button', class: 'st-link', onclick: () => { if (confirm('Clear your answers and start over?')) { forget(); state = fresh(); renderLanding(); } } }, 'Start over') : null),
         el('p', { class: 'st-privacy', text: CFG.intro.privacy }));
     }
@@ -373,17 +373,17 @@
     const body = el('div', { class: 'st-sec' });
     body.append(el('header', { class: 'st-sec-head' },
       el('span', { class: 'st-sec-num', 'aria-hidden': 'true', text: String(n) }),
-      el('div', {}, el('h2', { text: s.title }), el('p', { text: s.intro }))));
+      el('div', {}, el('h2', { text: s.title }), s.intro ? el('p', { text: s.intro }) : null)));
     s.questions.forEach((q) => { const f = field(q, s); if (!matches(q.show)) f.hidden = true; body.append(f); });
     const nid = `notes-${s.id}`;
     const notes = el('textarea', { id: nid, rows: 2, placeholder: 'Optional' });
     notes.value = state.notes[s.id] || '';
     notes.addEventListener('input', () => { state.notes[s.id] = notes.value; save(); });
-    body.append(el('div', { class: 'st-q st-notes' }, el('label', { for: nid, class: 'st-label', text: 'Anything to add about this part?' }), notes));
+    body.append(el('div', { class: 'st-q st-notes' }, el('label', { for: nid, class: 'st-label', text: 'Additional notes' }), notes));
     const isLast = n === list.length;
     body.append(el('div', { class: 'st-nav' },
       el('button', { type: 'button', class: 'st-btn ghost', onclick: back }, icon(ARROW_L), 'Back'),
-      el('button', { type: 'button', class: 'st-btn', onclick: next }, isLast ? 'Check your answers' : 'Next', icon(ARROW_R))));
+      el('button', { type: 'button', class: 'st-btn', onclick: next }, isLast ? 'Review answers' : 'Next', icon(ARROW_R))));
     return body;
   }
 
@@ -408,11 +408,11 @@
         rows.push(el('div', { class: 'st-rv' }, el('dt', { text: q.label }), el('dd', {}, val)));
       });
       const note = String(state.notes[s.id] || '').trim();
-      if (note) rows.push(el('div', { class: 'st-rv' }, el('dt', { text: 'Anything to add' }), el('dd', {}, el('p', { class: 'st-ans', text: note }))));
+      if (note) rows.push(el('div', { class: 'st-rv' }, el('dt', { text: 'Additional notes' }), el('dd', {}, el('p', { class: 'st-ans', text: note }))));
       return el('section', { class: 'st-rv-sec' },
         el('header', {}, el('h3', {}, el('span', { class: 'st-sec-num sm', 'aria-hidden': 'true', text: String(i + 1) }), s.title),
           withEdit ? el('button', { type: 'button', class: 'st-edit', onclick: () => go(s.id), 'aria-label': `Edit ${s.title}` }, icon(PEN), 'Edit') : null),
-        rows.length ? el('dl', {}, rows) : el('p', { class: 'st-none', text: 'Nothing answered here yet.' }));
+        rows.length ? el('dl', {}, rows) : el('p', { class: 'st-none', text: 'No answers yet.' }));
     });
     return { blocks, skipped };
   }
@@ -421,18 +421,18 @@
     const { blocks, skipped } = summaryBlocks(true);
     const hp = el('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
     const status = el('p', { class: 'st-status', role: 'status', 'aria-live': 'polite', text: lastError });
-    const sendBtn = el('button', { type: 'button', class: 'st-btn big' }, 'Send my answers', icon(ARROW_R));
+    const sendBtn = el('button', { type: 'button', class: 'st-btn big' }, 'Submit', icon(ARROW_R));
     sendBtn.addEventListener('click', () => send(sendBtn, status, hp));
     const tools = el('div', { class: 'st-send' },
       el('div', { class: 'st-hp', 'aria-hidden': 'true' }, el('label', {}, 'Leave this empty', hp)),
       sendBtn,
-      el('button', { type: 'button', class: 'st-link', onclick: back }, 'Go back'),
+      el('button', { type: 'button', class: 'st-link', onclick: back }, 'Back'),
       status,
-      lastError ? el('button', { type: 'button', class: 'st-link', onclick: download }, 'Download my answers') : null);
+      lastError ? el('button', { type: 'button', class: 'st-link', onclick: download }, 'Download answers') : null);
     return el('div', { class: 'st-sec st-review' },
       el('header', { class: 'st-review-head' },
-        el('div', {}, el('h2', { text: 'Check your answers' }),
-          el('p', { text: skipped ? `You skipped ${skipped} question${skipped === 1 ? '' : 's'}. That is fine. We will cover ${skipped === 1 ? 'it' : 'them'} when we meet.` : 'Everything is answered. Thank you!' })),
+        el('div', {}, el('h2', { text: 'Review your answers' }),
+          el('p', { text: skipped ? `You skipped ${skipped} question${skipped === 1 ? '' : 's'}. That’s fine, we’ll go over ${skipped === 1 ? 'it' : 'them'} when we meet.` : 'All questions answered.' })),
         el('div', { class: 'st-review-art', html: CFG.mascots.check })),
       blocks, tools);
   }
@@ -474,8 +474,8 @@
   async function send(btn, status, hp) {
     if (sending) return;
     sending = true; lastError = '';
-    btn.disabled = true; btn.classList.add('busy'); btn.firstChild.textContent = 'Sending';
-    status.textContent = 'Sending your answers. This can take up to half a minute, so please keep this page open.';
+    btn.disabled = true; btn.classList.add('busy'); btn.firstChild.textContent = 'Submitting';
+    status.textContent = 'Submitting your answers. This may take up to 30 seconds, so please keep this page open.';
     const body = JSON.stringify(payload(hp.value));
     try {
       // text/plain keeps this a simple request, so the browser sends it without a preflight.
@@ -487,10 +487,10 @@
       renderDone();
       if (scroller) scroller.scrollTo({ top: 0 });
     } catch (e) {
-      lastError = 'Your answers did not send. Check your connection and try again. They are still saved on this device.';
+      lastError = 'Something went wrong. Check your connection and try again. Your answers are still saved on this device.';
       status.textContent = lastError;
       btn.disabled = false; btn.classList.remove('busy'); btn.firstChild.textContent = 'Try again';
-      if (!root.querySelector('.st-dl')) status.after(el('button', { type: 'button', class: 'st-link st-dl', onclick: download }, 'Download my answers'));
+      if (!root.querySelector('.st-dl')) status.after(el('button', { type: 'button', class: 'st-link st-dl', onclick: download }, 'Download answers'));
     } finally {
       sending = false;
     }
@@ -507,7 +507,7 @@
         else lines.push(`  ${q.label}  ${asLine(a)}`);
       });
       const note = String(state.notes[s.id] || '').trim();
-      if (note) lines.push(`  Anything to add  ${note}`);
+      if (note) lines.push(`  Additional notes  ${note}`);
       lines.push('');
     });
     return lines.join('\n');
@@ -523,12 +523,12 @@
     root.replaceChildren(el('div', { class: 'st-welcome st-done st-in-dialog' },
       el('div', { class: 'st-welcome-art', html: CFG.mascots.celebrate }),
       el('div', { class: 'st-welcome-body' },
-        el('span', { class: 'st-badge', text: 'Sent' }),
+        el('span', { class: 'st-badge', text: 'Submitted' }),
         el('h2', { text: 'Thank you!' }),
-        el('p', { class: 'st-lead', text: 'Your answers are in. We will be in touch to set up a time to walk through your core together.' }),
-        sentId && sentId !== 'sent' ? el('p', { class: 'st-ref' }, 'Your reference is ', el('strong', { text: sentId }), '.') : null,
+        el('p', { class: 'st-lead', text: 'We’ve received your answers and will reach out soon to schedule your setup session.' }),
+        sentId && sentId !== 'sent' ? el('p', { class: 'st-ref' }, 'Your reference number is ', el('strong', { text: sentId }), '.') : null,
         el('div', { class: 'st-actions' },
-          el('button', { type: 'button', class: 'st-btn', onclick: printCopy }, 'Print or save a copy'),
+          el('button', { type: 'button', class: 'st-btn', onclick: printCopy }, 'Print or save as PDF'),
           el('button', { type: 'button', class: 'st-link', onclick: closeForm }, 'Close')))));
     focusHeading();
   }
