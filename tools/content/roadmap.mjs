@@ -1,6 +1,6 @@
 // What the Roadmap page says. Every item names its source, so it can be checked:
 //   rel/3.xxx  = a platform release branch (its commit message describes the change)
-//   plan §n    = ~/arc-platform-tools/plans/roadmap-internal-ip-external.md, section n
+//   plan §n    = the platform's roadmap plan (kept privately), section n
 // "Recently built" is merged into the beta branch; "Being built" is on an open release branch.
 // No dates, and nothing about IP, contracts, IT or named people.
 

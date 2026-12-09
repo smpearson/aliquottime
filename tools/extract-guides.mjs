@@ -1,7 +1,7 @@
 // Reads the platform's in-app Guides (frontend/app/guides/page.tsx) from a git ref and prints
 // them as JSON: [{id, title, who, admin, leads, body}]. Read-only: uses `git show`.
 import { execFileSync } from 'node:child_process';
-const [repo, ref] = [process.argv[2], process.argv[3] || 'origin/beta/fast'];
+const [repo, ref] = [process.argv[2], process.argv[3] || 'beta/fast'];
 const src = execFileSync('git', ['-C', repo, 'show', `${ref}:frontend/app/guides/page.tsx`], { encoding: 'utf8', maxBuffer: 1 << 26 });
 const start = src.indexOf('const GUIDES');
 const out = [];

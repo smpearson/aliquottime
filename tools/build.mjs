@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as roadmap from './content/roadmap.mjs';
+import * as help from './help/pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -13,7 +14,7 @@ const write = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true })
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const LOGO30 = read('tools/partials/logo-30.html');
-const HAS_HELP = existsSync(join(ROOT, 'help/index.html'));
+const HAS_HELP = existsSync(join(ROOT, 'tools/help/data/platform.json'));
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
   + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap">';
 const SITE = 'https://smpearson.github.io/aliquottime/';
@@ -162,14 +163,30 @@ section.block.rm-group p.sub { margin-bottom: 28px; }
   nav ul { display: flex !important; gap: 20px; }
 }
 `;
+// ---------- Help ----------
+function buildHelp() {
+  if (!HAS_HELP) return 0;
+  const d = help.load();
+  const settingsOut = help.settingsPages(d);
+  const guideOut = help.guidePages(d);
+  const home = help.helpHome(d, settingsOut);
+  const pages = [home, ...guideOut, ...settingsOut];
+  for (const p of pages) write(p.path, page({ path: p.path, title: p.title, desc: p.desc, active: 'help', body: p.body }));
+  write('help/search.json', JSON.stringify(help.searchIndex(d, guideOut, settingsOut)));
+  write('help/search.js', help.SEARCH_JS);
+  if (d.platform.leftOut.length) console.log(`left off the help pages (organization-specific words): ${d.platform.leftOut.join(', ')}`);
+  return pages.length;
+}
+
 function syncCss() {
   let css = read('styles.css');
   const at = css.indexOf(MARK);
-  css = (at >= 0 ? css.slice(0, at) : css.trimEnd() + '\n') + PAGE_CSS;
+  css = (at >= 0 ? css.slice(0, at) : css.trimEnd() + '\n') + PAGE_CSS + help.HELP_CSS.trimStart();
   write('styles.css', css);
 }
 
 write('roadmap.html', roadmapPage());
+const helpPages = buildHelp();
 syncNav();
 syncCss();
-console.log('built roadmap.html; synced the menu and styles');
+console.log(`built roadmap.html and ${helpPages} help pages; synced the menu and styles`);

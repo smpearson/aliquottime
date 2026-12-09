@@ -1,0 +1,4 @@
+# Read from the platform and kept local: it holds settings the public pages leave off,
+# and the private word list. Only the built pages under help/ are published.
+tools/help/data/
+.DS_Store
