@@ -44,6 +44,13 @@ export const groups = [
       ['Color themes', 'Ready-made color themes, each previewed before you pick it, plus a color for the current time line.', 'rel/3.800'],
       ['Help that fits the core', 'Help shows the sections for what the core has, and admins can reorder, hide and add sections.', 'rel/3.801'],
       ['Booking emails for admins', 'An admin can get an email each time a chosen user books, and booking emails can carry a calendar file.', 'rel/3.802'],
+      ['Custom holidays', 'A core adds its own days to the calendar, and each one can block bookings.', 'rel/3.804'],
+      ['Logo choices', "With no logo set, the app shows the core's logo first. The app's own logo can also be the loading icon.", 'rel/3.805'],
+      ['Help in your words', "Admins change everything on Help with Edit page, including the help link, each card's name and line, and which cards show.", 'rel/3.806'],
+      ['Training report cards', 'Admins choose the cards and charts on Training reports with Edit page.', 'rel/3.807'],
+      ['Notification sound', 'A short sound for new Inbox items. Each user turns it on and picks the sound.', 'rel/3.808'],
+      ['Text size and page width', 'Pages grow with the window, and each user picks a text size and a page width in Account.', 'rel/3.809'],
+      ['Setup questions', "A new core's admin answers a few setup questions, one per screen, each with an (i) that explains it. Each answer is saved as a normal setting.", 'rel/3.812'],
     ],
   },
   {
@@ -53,9 +60,6 @@ export const groups = [
     tone: 'building',
     sub: 'Built or under way, and being checked before it goes on.',
     items: [
-      ['Custom holidays', 'A core adds its own days to the calendar, and each one can block bookings.', 'rel/3.804'],
-      ['Logo choices', "With no logo set, the app shows the core's logo first. The app's own logo can also be the loading icon.", 'rel/3.805'],
-      ['Notification sound', 'A short sound for new Inbox items. Each user turns it on and picks the sound.', 'rel/3.808'],
       ['Website builder', "A page builder for each core's own website. It is built and stays off while it's tested.", 'plan §1'],
       ['Labs the core adds', 'A core adds and edits its own labs, as well as the labs from the sign-in directory.', 'plan §3, row 8'],
     ],
