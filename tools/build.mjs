@@ -2,7 +2,8 @@
 // Run from anywhere:  node tools/build.mjs
 // It also keeps the top-bar menu the same on index.html and 404.html, and the generated
 // part of styles.css (everything after the PAGES marker).
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as roadmap from './content/roadmap.mjs';
@@ -241,6 +242,28 @@ function buildHelp() {
   return pages.length;
 }
 
+// Each page links its stylesheets with ?v= and a short hash of the file, so a normal refresh
+// picks up a changed stylesheet (GitHub Pages lets browsers keep a file for 10 minutes).
+// This also stamps the hand-written index.html and 404.html; it changes only those links.
+function stampCss() {
+  const stamp = {};
+  for (const f of ['styles.css', 'start.css']) stamp[f] = createHash('sha1').update(read(f)).digest('hex').slice(0, 8);
+  const html = [];
+  const walk = (dir) => {
+    for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+      const rel = dir ? `${dir}/${e.name}` : e.name;
+      if (e.isDirectory()) { if (!['tools', 'img', 'node_modules'].includes(e.name) && !e.name.startsWith('.')) walk(rel); }
+      else if (e.name.endsWith('.html')) html.push(rel);
+    }
+  };
+  walk('');
+  for (const f of html) {
+    const before = read(f);
+    const after = before.replace(/(styles|start)\.css(\?v=[0-9a-f]{8})?"/g, (m, name) => `${name}.css?v=${stamp[`${name}.css`]}"`);
+    if (after !== before) write(f, after);
+  }
+}
+
 function syncCss() {
   let css = read('styles.css');
   const at = css.indexOf(MARK);
@@ -253,4 +276,5 @@ write('start.html', startPage());
 const helpPages = buildHelp();
 syncNav();
 syncCss();
+stampCss();
 console.log(`built roadmap.html and ${helpPages} help pages; synced the menu and styles`);
