@@ -187,11 +187,13 @@ export function guidePages({ guides, shots, platform }) {
 export function helpHome({ platform, guides }, settingsOut) {
   const users = (guides?.guides || []).filter((g) => !g.admin);
   const admins = (guides?.guides || []).filter((g) => g.admin);
-  const card = (href, title, text, extra = '') => `<a class="hcard" href="${esc(href)}"><h3>${esc(title)}</h3><p>${esc(text)}</p>${extra}</a>`;
-  const groups = platform.settings_groups.map((g) => `<div class="hgroup"><h3 class="cap">${esc(g.heading)}</h3><div class="hgrid">${g.sections.map((s) => {
+  // Each group of cards takes one of Calendillo's colors (tones in the styles below).
+  const card = (href, title, text, extra = '', tone = 'shell') => `<a class="hcard t-${tone}" href="${esc(href)}"><h3>${esc(title)}</h3><p>${esc(text)}</p>${extra}</a>`;
+  const GROUP_TONES = ['tan', 'shell', 'ring', 'shield'];
+  const groups = platform.settings_groups.map((g, gi) => { const tone = GROUP_TONES[gi % GROUP_TONES.length]; return `<div class="hgroup t-${tone}"><h3 class="cap">${esc(g.heading)}</h3><div class="hgrid">${g.sections.map((s) => {
     const o = settingsOut.find((x) => x.section.id === s.id);
-    return card(`settings/${s.id}.html`, s.label, platform.section_blurbs[s.id] || '', o?.count ? `<span class="count">${o.count} settings</span>` : '');
-  }).join('')}</div></div>`).join('');
+    return card(`settings/${s.id}.html`, s.label, platform.section_blurbs[s.id] || '', o?.count ? `<span class="count">${o.count} settings</span>` : '', tone);
+  }).join('')}</div></div>`; }).join('');
   const total = settingsOut.reduce((n, o) => n + o.count, 0);
   // The app's Help link (aliquotTime 3.1011) opens help/#using for users, help/#running for
   // admins and help/#settings from Settings, so these three sections must always be here.
@@ -211,8 +213,8 @@ export function helpHome({ platform, guides }, settingsOut) {
     </div>
   </section>
   <div class="wrap help-body">
-    ${users.length ? `<section id="using"><h2>Using aliquot<span class="name-time">Time</span></h2><div class="hgrid">${users.map((g) => card(`${g.id}.html`, g.title, g.who, platform.walks[g.id] ? '<span class="count">Walkthrough with pictures</span>' : '')).join('')}</div></section>` : ''}
-    ${admins.length ? `<section id="running"><h2>Running a core</h2><div class="hgrid">${admins.map((g) => card(`${g.id}.html`, g.title, g.who)).join('')}</div></section>` : ''}
+    ${users.length ? `<section id="using"><h2>Using aliquot<span class="name-time">Time</span></h2><div class="hgrid">${users.map((g) => card(`${g.id}.html`, g.title, g.who, platform.walks[g.id] ? '<span class="count">Walkthrough with pictures</span>' : '', 'shell')).join('')}</div></section>` : ''}
+    ${admins.length ? `<section id="running"><h2>Running a core</h2><div class="hgrid">${admins.map((g) => card(`${g.id}.html`, g.title, g.who, '', 'shield')).join('')}</div></section>` : ''}
     <section id="settings"><h2>Core settings, one by one</h2><p class="sub">Every setting in <strong>Core settings</strong>, with what it does, its choices and its default. ${total} in all.</p>${groups}</section>
     <p class="version">Made from aliquotTime ${esc(platform.platform.version)}.</p>
   </div>
@@ -294,8 +296,17 @@ main [id] { scroll-margin-top: 92px; }
 .hgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .hgroup { margin-top: 24px; }
 .cap { font-family: 'Inter', sans-serif !important; font-size: 13px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted) !important; margin: 0 0 10px !important; }
-.hcard { display: block; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; color: var(--text); }
-.hcard:hover { border-color: var(--moss); box-shadow: 0 6px 20px -14px rgba(47,74,30,0.6); }
+/* Calendillo's colors (branding palette, measured 9 Dec 2026): calendar shell, head shield,
+   fur shading and spiral rings. Each tone sets an accent, a light tint and a border. */
+.t-shell { --c: #FD5B8B; --c-bg: #FFF4F8; --c-line: #FBD0DF; }
+.t-shield { --c: #66923B; --c-bg: #F3F8EE; --c-line: #D2E4C1; }
+.t-tan { --c: #E09D75; --c-bg: #FFF7EE; --c-line: #F4D9C0; }
+.t-ring { --c: #93A69B; --c-bg: #F4F7F5; --c-line: #D9E1DC; }
+.hcard { display: block; text-decoration: none; background: var(--c-bg, #fff); border: 1px solid var(--c-line, var(--line)); border-top: 6px solid var(--c, var(--line)); border-radius: 16px; padding: 16px 20px 18px; color: var(--text); transition: border-color .15s, box-shadow .15s, transform .15s; }
+.hcard:hover { border-color: var(--c, var(--moss)); box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--c, #2F4A1E) 70%, transparent); transform: translateY(-1px); }
+.hcard:focus-visible { outline: 3px solid var(--c, var(--rose)); outline-offset: 3px; }
+.hgroup .cap::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 8px; }
+@media (prefers-reduced-motion: reduce) { .hcard, .hcard:hover { transition: none; transform: none; } }
 .hcard h3 { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 19px; color: var(--ink); margin: 0 0 4px; }
 .hcard p { margin: 0; font-size: 15px; line-height: 1.5; }
 .count { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--moss); }
