@@ -1,16 +1,19 @@
-// The armadillo poses on the site, in img/mascot/ (400 px wide, transparent WebP).
+// The armadillo poses on the site, in img/mascot/ (transparent WebP).
+// They follow the lean build of the character reference sheet (9 Dec 2026): upright, a long
+// snout and tall ears, not the earlier chubby, rounded build.
 // Only poses with beady eyes (a solid dark eye with one small shine) or closed, happy
 // eyes are used. Never a pose with white around the pupil.
+// The home page's presenting pose is img/mascot/present.webp, set in index.html.
 // Each entry: [file, width, height, the way he faces as drawn].
 export const MASCOT = {
-  check: ['check.webp', 400, 421, 'left'], // holds up a green checkmark sign; closed eyes
-  celebrate: ['celebrate.webp', 400, 492, 'left'], // jumps with sparkles; closed eyes
-  schedule: ['schedule.webp', 400, 398, 'right'], // pencils marks on a calendar
-  idea: ['idea.webp', 400, 470, 'left'], // thinks, with a lightbulb
-  wave: ['wave.webp', 400, 455, 'left'], // waves
-  support: ['support.webp', 400, 456, 'right'], // wears a headset; closed eyes
-  search: ['search.webp', 400, 397, 'left'], // looks through a magnifying glass
-  puzzled: ['puzzled.webp', 400, 476, 'left'], // scratches his head, holds a calendar with a ?
+  check: ['check.webp', 393, 437, 'left'], // holds up a green checkmark sign; closed eyes
+  celebrate: ['celebrate.webp', 351, 444, 'left'], // jumps with sparkles; closed eyes
+  schedule: ['schedule.webp', 351, 442, 'right'], // pencils marks on a calendar pad
+  idea: ['idea.webp', 312, 452, 'left'], // thinks, with a lightbulb
+  wave: ['wave.webp', 356, 437, 'right'], // waves
+  support: ['support.webp', 307, 442, 'left'], // wears a headset; closed eyes
+  search: ['search.webp', 400, 510, 'left'], // holds a magnifying glass
+  puzzled: ['puzzled.webp', 337, 439, 'right'], // scratches his head, with a question mark
 };
 
 // An <img> for a pose. `base` is the path from the page to the site's root. `face` is

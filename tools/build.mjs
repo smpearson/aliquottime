@@ -198,7 +198,7 @@ nav a.nav-cta[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--rose); col
 section.block.rm-group { padding: 64px 0; }
 .rm-group.building { background: var(--soft); }
 .rm-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 4px; }
-.rm-mascot { width: 104px; flex: none; margin: -18px 12px 0 0; }
+.rm-mascot { width: auto; height: 116px; flex: none; margin: -18px 12px 0 0; }
 .rm-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
 .rm-head h2 { margin: 0 !important; }
 section.block.rm-group p.sub { margin-bottom: 28px; }
@@ -219,7 +219,7 @@ section.block.rm-group p.sub { margin-bottom: 28px; }
   .page-head p.lede { font-size: 18px; }
   .rm-list, .rm-order { grid-template-columns: 1fr; gap: 12px; }
   section.block.rm-group { padding: 48px 0; }
-  .rm-mascot { width: 72px; margin: -8px 0 0; }
+  .rm-mascot { height: 80px; margin: -8px 0 0; }
 }
 @media (max-width: 560px) {
   header.top .wrap { height: auto; flex-wrap: wrap; padding-top: 12px; padding-bottom: 10px; row-gap: 8px; }
