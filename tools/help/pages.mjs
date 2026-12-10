@@ -304,11 +304,11 @@ main [id] { scroll-margin-top: 92px; }
 .results a:hover, .results a:focus { background: var(--soft); }
 .results span { font-size: 13.5px; color: var(--muted); }
 .results .none { padding: 9px 12px; color: var(--muted); display: flex; align-items: center; gap: 14px; }
-.results .none .mascot { width: auto; height: 64px; flex: none; }
+.results .none .mascot { width: auto; height: 84px; flex: none; }
 .results .none span { font-size: 15px; color: var(--muted); }
 .help-top { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.help-mascot { width: auto; height: 171px; flex: none; margin: -24px 16px -12px 0; }
-@media (max-width: 720px) { .help-mascot { height: 96px; margin: -8px 0 0; } }
+.help-mascot { width: auto; height: 222px; flex: none; margin: -30px 16px -18px 0; }
+@media (max-width: 720px) { .help-mascot { height: 124px; margin: -8px 0 0; } }
 .walk .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
 .step { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
 .step-text { display: flex; gap: 14px; }
