@@ -193,6 +193,9 @@ export function helpHome({ platform, guides }, settingsOut) {
     return card(`settings/${s.id}.html`, s.label, platform.section_blurbs[s.id] || '', o?.count ? `<span class="count">${o.count} settings</span>` : '');
   }).join('')}</div></div>`).join('');
   const total = settingsOut.reduce((n, o) => n + o.count, 0);
+  // The app's Help link (aliquotTime 3.1011) opens help/#using for users, help/#running for
+  // admins and help/#settings from Settings, so these three sections must always be here.
+  if (!users.length || !admins.length) throw new Error('help/index.html needs its #using and #running sections: the app links to them');
   return {
     path: 'help/index.html',
     title: 'Help',
