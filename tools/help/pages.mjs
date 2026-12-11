@@ -13,8 +13,14 @@ const data = (f) => {
 };
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // The app's help text marks names in **bold**; nothing else is markup.
-const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n+/g, ' ');
+// The app's help text links to other places in the app as [**Name**](place:key) (3.1019); here
+// that place is named, in bold, as the rest of the help names places.
+const unplace = (s) => String(s).replace(/\[([^\]]+)\]\(place:[^)]*\)/g, '$1');
+const md = (s) => esc(unplace(s)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n+/g, ' ');
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// A setting's link name, from its key without organization words: people.arc_anniversary
+// links as #people-anniversary (3.1019), so the key's internal name never shows in an address.
+const anchor = (key) => slug(key).split('-').filter((part) => !(ORG_WORDS && ORG_WORDS.test(part))).join('-');
 
 // Words that belong to one organization's own setup (its ticket system, its directory, its
 // addresses). A setting whose text uses them is left off these public pages until the
@@ -79,7 +85,7 @@ function settingCard(labels, s) {
   if (s.locked) tags.push('<span class="tag">Locked</span>');
   const meta = cardMeta(labels, s).map(([k, v]) => [k, k === 'Default' && /^#[0-9a-f]{6}$/i.test(v) ? `<span class="swatch" style="background:${esc(v)}"></span>${esc(v)}` : esc(v)]);
   if (s.blank_note) meta.push(['If blank', md(s.blank_note)]);
-  return `<article class="setting" id="${esc(slug(s.key))}">
+  return `<article class="setting" id="${esc(anchor(s.key))}">
   <h4>${esc(s.label)}${tags.join('')}</h4>
   ${s.help ? `<p>${md(s.help)}</p>` : ''}
   ${meta.length ? `<dl>${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
@@ -230,7 +236,7 @@ export function searchIndex({ platform, labels }, guideOut, settingsOut) {
     items.push({ t: o.section.label, s: 'Core settings', u: `settings/${o.section.id}.html`, x: o.desc });
     const mine = platform.settings.filter((s) => s.section.split('.')[0] === o.section.id);
     const rules = o.section.id === 'instruments' ? platform.type_rules : [];
-    for (const s of [...mine, ...rules]) items.push({ t: s.label, s: `${o.section.label} settings`, u: `settings/${o.section.id}.html#${slug(s.key)}`, x: (s.help || '').replace(/\*\*/g, '') });
+    for (const s of [...mine, ...rules]) items.push({ t: s.label, s: `${o.section.label} settings`, u: `settings/${o.section.id}.html#${anchor(s.key)}`, x: unplace(s.help || '').replace(/\*\*/g, '') });
   }
   return items;
 }

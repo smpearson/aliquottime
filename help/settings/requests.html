@@ -33,7 +33,7 @@
       <p class="crumbs"><a href="../">Help</a> <span aria-hidden="true">›</span> <a href="../#settings">Core settings</a> <span aria-hidden="true">›</span> Access</p>
       <h1>Requests</h1>
       <p class="lede">Training and help requests, and who answers them.</p>
-      <p class="where">In the app: <strong>Core settings</strong> › <strong>Requests</strong> · 32 settings</p>
+      <p class="where">In the app: <strong>Core settings</strong> › <strong>Requests</strong> · 35 settings</p>
       
     </div>
   </section>
@@ -48,6 +48,14 @@
   <h4>Requests</h4>
   <p>Users ask the core for training, bookings and access from <strong>Make a request</strong>. When off, requests already made are kept and come back when <strong>Requests</strong> is on again.</p>
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
+</article><article class="setting" id="requests-ticket-field">
+  <h4>Linked help desk ticket</h4>
+  <p>Adds an optional field to each request where admins enter a related help desk ticket number. Requesters see the number once added.</p>
+  <dl><div><dt>Choices</dt><dd>Off · Ticket or reference ID</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
+</article><article class="setting" id="requests-ticket-types">
+  <h4>Help desk ticket types</h4>
+  <p>Add ticket systems so admins and users can attach and open linked tickets from a request.</p>
+  <dl><div><dt>Default</dt><dd>Blank</dd></div></dl>
 </article><article class="setting" id="requests-notify-to">
   <h4>Email new requests to</h4>
   <p>These addresses receive an email with a button to respond for each new request (for example, trainers). Admins who enabled notifications in Account still receive an email too.</p>
@@ -61,8 +69,8 @@
   <p>An admin gets an email for any new request that names that admin. To get an email for every new request, turn on <strong>Email me when a user asks for any assistance</strong> in Account. Addresses listed here receive a copy of every new request (for example, a director tracking training requests).</p>
   <dl><div><dt>If blank</dt><dd>Leave blank to send no copies.</dd></div></dl>
 </article><article class="setting" id="requests-home-panel">
-  <h4>Show requests in Needs attention</h4>
-  <p>Adds the count of requests to answer to the <strong>Needs attention</strong> card in the side panel. Requests always stay in <strong>Inbox</strong>.</p>
+  <h4>Include requests in Waiting on you</h4>
+  <p>Counts open requests in <strong>Waiting on you</strong> in <strong>Inbox</strong> and in the <strong>Tasks</strong> bar above <strong>Calendar</strong>.</p>
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
 </article><article class="setting" id="sidebar-my-requests">
   <h4>Show users open requests in the side panel</h4>
@@ -114,7 +122,7 @@
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
 </article><article class="setting" id="requests-training">
   <h4>Training requests</h4>
-  <p>Users ask for training from <strong>Make a request</strong> in the profile menu. Each instrument type and each instrument can also turn it off for itself in <strong>Core settings</strong> &gt; <strong>Instruments</strong>, and a training type set to <strong>Hidden</strong> in <strong>Training</strong> can't be requested.</p>
+  <p>Users ask for training from <strong>Make a request</strong> in the profile menu. Each instrument type and instrument can also turn requests off in <strong>Instruments</strong>, and a training type set to <strong>Hidden</strong> in <strong>Training types</strong> can't be requested. Training requests are open only while <strong>Offer online courses</strong> is on in <strong>Training</strong>.</p>
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="requests-session">
   <h4>Booking requests</h4>
@@ -164,8 +172,8 @@ Other</dd></div></dl>
   <p>How many characters users must write under <strong>Why do you think the booking is wrong?</strong> before sending.</p>
   <dl><div><dt>Range</dt><dd>1 to 500 characters</dd></div><div><dt>Default</dt><dd>10 characters</dd></div></dl>
 </article><article class="setting" id="work-enabled">
-  <h4>Allow users to send service requests</h4>
-  <p>Users ask the core for work such as sample prep or analysis. The core prices and does the work, and completed work with a price is billed with the month.</p>
+  <h4>Offer priced services</h4>
+  <p>Turn this on so users can request paid lab work such as sample prep or analysis, billed with monthly charges.</p>
   <dl><div><dt>Choices</dt><dd>Off · On</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="work-quote-approval">
   <h4>Require requester pricing approval</h4>
@@ -176,8 +184,12 @@ Other</dd></div></dl>
   <p>A user selects <strong>Withdraw</strong> on an open request in <strong>My requests</strong>. The request closes as withdrawn. The user can then send a new one.</p>
   <dl><div><dt>Choices</dt><dd>Off · On</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="requests-lab-leads-send">
-  <h4>Allow lab leads to send requests for lab members</h4>
-  <p>In <strong>Make a request</strong> a lab lead selects a member of the lab in <strong>Request for</strong>. The request is the member's, sent by the lab lead. The member gets the replies.</p>
+  <h4>Allow lab leads to submit requests on behalf of lab members</h4>
+  <p>Lets lab leads submit training, booking, access and custom requests for users in their lab.</p>
+  <dl><div><dt>Choices</dt><dd>Off · On</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
+</article><article class="setting" id="requests-submit-for-others">
+  <h4>Allow any user to submit requests on behalf of another user</h4>
+  <p>Lets any user submit a request for another user in the core.</p>
   <dl><div><dt>Choices</dt><dd>Off · On</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article></div>
 </section>

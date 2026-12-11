@@ -33,7 +33,7 @@
       <p class="crumbs"><a href="../">Help</a> <span aria-hidden="true">›</span> <a href="../#settings">Core settings</a> <span aria-hidden="true">›</span> Access</p>
       <h1>Users</h1>
       <p class="lede">Users, training levels, access groups and app roles.</p>
-      <p class="where">In the app: <strong>Core settings</strong> › <strong>Users</strong> · 39 settings</p>
+      <p class="where">In the app: <strong>Core settings</strong> › <strong>Users</strong> · 37 settings</p>
       <ul class="toc"><li><a href="#people">Users settings</a></li><li><a href="#groups">Access groups</a></li><li><a href="#roles">App roles</a></li></ul>
     </div>
   </section>
@@ -52,22 +52,10 @@
   <h4>Search the whole directory</h4>
   <p><strong>Search users</strong> on <strong>All users</strong> also lists matching users from the directory who aren't in this core yet, so an admin can give a training level or other rights to any user. Only admins see these users.</p>
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
-</article><article class="setting" id="people-operator-availability">
-  <h4>Show operator availability to</h4>
-  <p>The shading that shows when an operator is available for assisted bookings.</p>
-  <dl><div><dt>Choices</dt><dd>All users · Admins only</dd></div><div><dt>Default</dt><dd>All users</dd></div></dl>
-</article><article class="setting" id="people-operator-shading">
-  <h4>Shade the times without an operator</h4>
-  <p>When off, the calendar shows only green available times, with no shading in the operator's color for busy or off-shift times.</p>
-  <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
-</article><article class="setting" id="sessions-assisted">
-  <h4>Operator-assisted bookings</h4>
-  <p>Users can book an operator to run the instrument. Turn off for cores where users always run instruments themselves.</p>
-  <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
-</article><article class="setting" id="sessions-operator-emails">
-  <h4>Operators users can book</h4>
-  <p>Separate with commas. Each operator's calendar shows when the operator is available.</p>
-  <dl><div><dt>If blank</dt><dd>Leave blank to use the operators in this site's setup file. A new core has none.</dd></div></dl>
+</article><article class="setting" id="people-directory-pickers">
+  <h4>Show all organization users in user pickers</h4>
+  <p>User pickers also show users from the organization's directory who aren't in this core yet. Only admins see these users, and selecting one doesn't grant access.</p>
+  <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article></div>
 </section>
 <section class="part" id="groups">
@@ -80,7 +68,7 @@
   <dl><div><dt>Choices</dt><dd>Each user · Access groups · Both</dd></div><div><dt>Default</dt><dd>Each user</dd></div></dl>
 </article><article class="setting" id="people-rights-expire">
   <h4>Allow end dates on booking rights</h4>
-  <p>A date beside each level on <strong>Core settings</strong> &gt; <strong>Users</strong>. After it the level no longer counts, and the user falls back to the group's level or none.</p>
+  <p>A date beside each level on <strong>Users</strong>. After it the level no longer counts, and the user falls back to the group's level or none.</p>
   <dl><div><dt>Choices</dt><dd>Off · On</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="people-starting-level">
   <h4>Assign a default level to new users</h4>
@@ -112,6 +100,10 @@
   <h4>Allow users to set a preferred name</h4>
   <p>Users add a preferred name in <strong>Account</strong>. Admins see it in parentheses when pointing to the user's name, and bookings, emails, exports and the directory keep the real name.</p>
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
+</article><article class="setting" id="people-anniversary">
+  <h4>Show a cake on work anniversaries</h4>
+  <p>A small cake shows on the user's icon each year on the day the user joined the organization, from the directory's start date. It shows all day in the core's time zone, starting at the first anniversary, and only the cake shows, never the date.</p>
+  <dl><div><dt>Choices</dt><dd>Off · On</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="people-book-after-request">
   <h4>Require a completed access request before booking</h4>
   <p>Users can't book any instrument until an admin marks the user's access request completed. Requested training can still be booked, and admins are exempt.</p>
@@ -190,7 +182,7 @@
   <dl><div><dt>Choices</dt><dd>Keep for review on Archived · Cancel when archived</dd></div><div><dt>Default</dt><dd>Keep for review on Archived</dd></div></dl>
 </article><article class="setting" id="limits-lab-leads-set">
   <h4>Allow lab leads to set the lab's limits</h4>
-  <p>Hour and spending limits for the lab, in <strong>Core settings</strong> &gt; <strong>Policies</strong> &gt; <strong>Limits</strong>. Admins can always set any limit and are never held to the limits.</p>
+  <p>Hour and spending limits for the lab, in <strong>Limits</strong>. Admins can always set any limit and are never held to the limits.</p>
   <dl><div><dt>Choices</dt><dd>Off · On</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="people-lab-leads-view">
   <h4>Allow lab leads to see and export the lab's training<span class="tag">Advanced</span></h4>

@@ -33,7 +33,7 @@
       <p class="crumbs"><a href="../">Help</a> <span aria-hidden="true">›</span> <a href="../#settings">Core settings</a> <span aria-hidden="true">›</span> System</p>
       <h1>Connections</h1>
       <p class="lede">Calendars, email and connected services.</p>
-      <p class="where">In the app: <strong>Core settings</strong> › <strong>Connections</strong> · 12 settings</p>
+      <p class="where">In the app: <strong>Core settings</strong> › <strong>Connections</strong> · 14 settings</p>
       
     </div>
   </section>
@@ -44,7 +44,11 @@
   
   
   <figure class="shot"><img src="../../help/img/settings-connections.webp" width="1280" height="800" alt="Core settings, Connections" loading="lazy"><figcaption>Core settings › Connections</figcaption></figure>
-  <div class="settings"><article class="setting" id="calendar-copy-title">
+  <div class="settings"><article class="setting" id="connections-it-email">
+  <h4>IT email</h4>
+  <p>Where emails to IT go, such as requests to share a calendar with the app's Google account. Each email opens in your email app ready to send.</p>
+  <dl><div><dt>If blank</dt><dd>Leave blank to open each email without an address so you can enter one.</dd></div></dl>
+</article><article class="setting" id="calendar-copy-title">
   <h4>Event title on calendar copy</h4>
   <p>Insert the user, the instrument, the setup and the booking type in any order, the same details as the booking title on the calendar.</p>
   <dl><div><dt>If blank</dt><dd>Leave blank to show the instrument, setup and name on the operator's, trainer's and supervisor's copies, and the instrument on the booker's copy.</dd></div></dl>
@@ -72,9 +76,13 @@
   <h4>Employee directory</h4>
   <p>The data table that holds each user's job title and team.</p>
   <dl><div><dt>If blank</dt><dd>While blank, the app reads the directory set in the site's settings file.</dd></div></dl>
+</article><article class="setting" id="groups-address">
+  <h4>Google Group</h4>
+  <p>The group of users who book, for example usergroup@example.org. IT grants the app access once.</p>
+  <dl><div><dt>If blank</dt><dd>Leave blank if the core doesn't use a Google Group.</dd></div></dl>
 </article><article class="setting" id="groups-mode">
   <h4>Google Group sync</h4>
-  <p>With <strong>Read</strong>, only group members are offered in booking lists, checked every hour. With <strong>Read and manage</strong>, admins also add and remove members in <strong>Users and roles</strong>, so no one needs to open Google Groups.</p>
+  <p>With <strong>Read</strong>, only group members are offered in booking lists, checked every hour. With <strong>Read and manage</strong>, admins also add and remove members in <strong>Users</strong>, so no one needs to open Google Groups.</p>
   <dl><div><dt>Choices</dt><dd>Off · Read · Read and manage</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="groups-remove-on-retire">
   <h4>Remove archived users from the group</h4>

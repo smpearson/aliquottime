@@ -33,7 +33,7 @@
       <p class="crumbs"><a href="../">Help</a> <span aria-hidden="true">›</span> <a href="../#settings">Core settings</a> <span aria-hidden="true">›</span> Core</p>
       <h1>Appearance</h1>
       <p class="lede">Colors, logo and how the calendar looks.</p>
-      <p class="where">In the app: <strong>Core settings</strong> › <strong>Appearance</strong> · 48 settings</p>
+      <p class="where">In the app: <strong>Core settings</strong> › <strong>Appearance</strong> · 51 settings</p>
       
     </div>
   </section>
@@ -49,9 +49,9 @@
   <p>Adds a small picture beside each holiday's name, such as a turkey for Thanksgiving. Holidays without a picture get a calendar icon.</p>
   <dl><div><dt>Choices</dt><dd>Off · On</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="holidays-observances-banner">
-  <h4>Show custom holidays in the top bar</h4>
-  <p>A small scene in the top bar for the week leading up to each custom holiday, such as lanterns for Lunar New Year or pies for Pi Day. Decoration only.</p>
-  <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
+  <h4>Top bar banner</h4>
+  <p>Sets how the top bar looks, with a light tint of the theme's color, one solid block of it or small animated scenes the week before each holiday.</p>
+  <dl><div><dt>Choices</dt><dd>Minimal · Solid color · Holiday scenes</dd></div><div><dt>Default</dt><dd>Solid color</dd></div></dl>
 </article><article class="setting" id="holidays-observances">
   <h4>Show custom holidays on the calendar</h4>
   <p>A light band on every custom holiday on the calendar, with the day's name and a small picture. Booking works as usual, except on a day set to <strong>Block bookings</strong>.</p>
@@ -59,10 +59,10 @@
 </article><article class="setting" id="holidays-observances-color">
   <h4>Custom holiday band color</h4>
   <p>The color of the band on the calendar on a custom holiday.</p>
-  <dl><div><dt>Choices</dt><dd>Pink · Lavender · Mint · Peach · Butter</dd></div><div><dt>Default</dt><dd>Pink</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>Pink · Lavender · Mint · Peach · Butter</dd></div><div><dt>Default</dt><dd><span class="swatch" style="background:#8BB057"></span>#8BB057</dd></div></dl>
 </article><article class="setting" id="holidays-observances-off">
   <h4>Custom holidays</h4>
-  <p>Each custom holiday gets a small scene in the top bar the week before it and a band on the calendar, where those are turned on. A holiday that lasts more than one day shows its scene only on its own days. Clear a day to leave it out. Added days each get a party banner and a small picture. Select <strong>Block bookings</strong> on a day to close the core all that day.</p>
+  <p>Each custom holiday gets a small scene in the top bar the week before it, with <strong>Holiday scenes</strong> selected under <strong>Top bar banner</strong>, and a band on the calendar, where that is turned on. A holiday that lasts more than one day shows its scene only on its own days. Clear a day to leave it out. Added days each get a party banner and a small picture. Select <strong>Block bookings</strong> on a day to close the core all that day.</p>
   <dl><div><dt>If blank</dt><dd>Every custom holiday shows.</dd></div></dl>
 </article><article class="setting" id="holidays-observances-custom">
   <h4>Added custom holidays</h4>
@@ -80,6 +80,10 @@
   <h4>Loading icon</h4>
   <p>What shows while a page loads. <strong>Company logo</strong> shows the logo at the top left of every page, and <strong>App logo</strong> shows the app's own logo. Small loading icons inside buttons still use the spinner.</p>
   <dl><div><dt>Choices</dt><dd>Company logo · App logo · Spinner · Scatter plot · Spectrum bars · Bubbling beaker</dd></div><div><dt>Default</dt><dd>Company logo</dd></div></dl>
+</article><article class="setting" id="appearance-error-character">
+  <h4>Page not found picture</h4>
+  <p>Pick the picture users see when a page can't be found.</p>
+  <dl><div><dt>Choices</dt><dd>aliquotTime armadillo · Organization character · None</dd></div><div><dt>Default</dt><dd>aliquotTime armadillo</dd></div></dl>
 </article><article class="setting" id="appearance-pointer">
   <h4>Mouse pointer</h4>
   <p><strong>Default</strong> is the pointer each user's computer shows. <strong>Large</strong> is easier to see on a big screen. <strong>Accent color</strong> follows the core's accent color. <strong>High contrast</strong> is black with a thick white outline, easy to see on any page. Every user sees the pointer selected here, except users in the <strong>Retro desktop</strong> style, set here or in <strong>Account</strong>, who always get the late-1990s pointer that comes with that style.</p>
@@ -130,7 +134,7 @@
   <dl><div><dt>Default</dt><dd>Blank</dd></div></dl>
 </article><article class="setting" id="instruments-page-view">
   <h4>Instruments page layout</h4>
-  <p>Cards with a small photo, a compact list or large photos. Add a photo to an instrument in <strong>Core settings</strong> &gt; <strong>Instruments</strong>.</p>
+  <p>Cards with a small photo, a compact list or large photos. Add a photo to an instrument in <strong>Instruments</strong>.</p>
   <dl><div><dt>Choices</dt><dd>Cards · List · Large photos</dd></div><div><dt>Default</dt><dd>Cards</dd></div></dl>
 </article><article class="setting" id="calendar-kind-groups">
   <h4>Calendar list headings<span class="tag">Advanced</span></h4>
@@ -138,7 +142,7 @@
   <dl><div><dt>Default</dt><dd>Blank</dd></div></dl>
 </article><article class="setting" id="calendar-instrument-labels">
   <h4>Instruments in the sidebar</h4>
-  <p>Photos come from each instrument in <strong>Core settings</strong> &gt; <strong>Instruments</strong>. Instruments without a photo show the name only.</p>
+  <p>Photos come from each instrument in <strong>Instruments</strong>. Instruments without a photo show the name only.</p>
   <dl><div><dt>Choices</dt><dd>Names only · Names with a photo</dd></div><div><dt>Default</dt><dd>Names only</dd></div></dl>
 </article><article class="setting" id="calendar-instrument-modes">
   <h4>Booking mode columns</h4>
@@ -175,15 +179,19 @@
 </article><article class="setting" id="appearance-accent">
   <h4>Accent color</h4>
   
-  <dl><div><dt>Choices</dt><dd>7 palette colors, or any color code</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>8 palette colors, or any color code</dd></div><div><dt>Default</dt><dd><span class="swatch" style="background:#5A7B2B"></span>#5A7B2B</dd></div></dl>
 </article><article class="setting" id="appearance-alert-color">
   <h4>Alert color</h4>
-  <p>The color of the number on <strong>Inbox</strong>, the other counts and dots that show something is waiting and the <strong>Required</strong> tags, for all users of the core's site.</p>
-  <dl><div><dt>Choices</dt><dd>Orange · Red · Blue · Gray</dd></div><div><dt>Default</dt><dd>Orange</dd></div></dl>
+  <p>Sets the color of the <strong>Inbox</strong> count, other waiting counts and dots, <strong>Required</strong> tags, the <strong>Tasks</strong> bar and setup notices for all users on the site. <strong>Match theme</strong> picks a color from the theme that stands out.</p>
+  <dl><div><dt>Choices</dt><dd>Match theme · Red · Blue · Gray</dd></div><div><dt>Default</dt><dd>Match theme</dd></div></dl>
 </article><article class="setting" id="appearance-now-color">
   <h4>Current time line</h4>
   <p>The color of the line across the calendar at the current time and of the arrow beside the hours, for all users of the core's site. In dark mode the line shows in a lighter shade of the color, so the line stays easy to see.</p>
-  <dl><div><dt>Choices</dt><dd>Red</dd></div><div><dt>Default</dt><dd>Red</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>Red</dd></div><div><dt>Default</dt><dd><span class="swatch" style="background:#F9628A"></span>#F9628A</dd></div></dl>
+</article><article class="setting" id="appearance-dark-background">
+  <h4>Dark mode background</h4>
+  <p>The color of the page and cards in dark mode, for all users of the core's site. Text stays light, so a custom color must be a dark one.</p>
+  <dl><div><dt>Choices</dt><dd>Black · Deep green · Deep brown</dd></div><div><dt>Default</dt><dd>Deep green</dd></div></dl>
 </article><article class="setting" id="appearance-logo-buddy">
   <h4>Animal in the top bar</h4>
   
@@ -199,7 +207,11 @@
 </article><article class="setting" id="appearance-tab-emoji">
   <h4>Emoji</h4>
   
-  <dl><div><dt>Default</dt><dd>🔬</dd></div></dl>
+  <dl><div><dt>Default</dt><dd>none</dd></div></dl>
+</article><article class="setting" id="appearance-product-credit">
+  <h4>Show the aliquotTime credit</h4>
+  <p>Adds a small Sent with aliquotTime line to emails and Made with aliquotTime to the core's public website.</p>
+  <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="colors-by-role">
   <h4>Color by role<span class="tag">Advanced</span></h4>
   <p>Uses a different color for each role on users' initials icons. While off, all users share one color.</p>
@@ -207,35 +219,35 @@
 </article><article class="setting" id="colors-everyone">
   <h4>Color for all users<span class="tag">Advanced</span></h4>
   <p>Every user's initials icon shows in this color.</p>
-  <dl><div><dt>Choices</dt><dd>7 palette colors, or any color code</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>8 palette colors, or any color code</dd></div><div><dt>Default</dt><dd><span class="swatch" style="background:#5A7B2B"></span>#5A7B2B</dd></div></dl>
 </article><article class="setting" id="colors-admin">
   <h4>Admin color<span class="tag">Advanced</span></h4>
   
-  <dl><div><dt>Choices</dt><dd>7 palette colors, or any color code</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>8 palette colors, or any color code</dd></div><div><dt>Default</dt><dd><span class="swatch" style="background:#8A233E"></span>#8A233E</dd></div></dl>
 </article><article class="setting" id="colors-leadership">
   <h4>Leadership's color<span class="tag">Advanced</span></h4>
   
-  <dl><div><dt>Choices</dt><dd>7 palette colors, or any color code</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>8 palette colors, or any color code</dd></div><div><dt>Default</dt><dd><span class="swatch" style="background:#524728"></span>#524728</dd></div></dl>
 </article><article class="setting" id="colors-lab-lead">
   <h4>Lab leads' color<span class="tag">Advanced</span></h4>
   
-  <dl><div><dt>Choices</dt><dd>7 palette colors, or any color code</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>8 palette colors, or any color code</dd></div><div><dt>Default</dt><dd><span class="swatch" style="background:#B56835"></span>#B56835</dd></div></dl>
 </article><article class="setting" id="colors-trusted">
   <h4>Approved operators' color<span class="tag">Advanced</span></h4>
   
-  <dl><div><dt>Choices</dt><dd>7 palette colors, or any color code</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>8 palette colors, or any color code</dd></div><div><dt>Default</dt><dd><span class="swatch" style="background:#E5446F"></span>#E5446F</dd></div></dl>
 </article><article class="setting" id="colors-user">
   <h4>Other users' color<span class="tag">Advanced</span></h4>
   
-  <dl><div><dt>Choices</dt><dd>7 palette colors, or any color code</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>8 palette colors, or any color code</dd></div><div><dt>Default</dt><dd><span class="swatch" style="background:#5A7B2B"></span>#5A7B2B</dd></div></dl>
 </article><article class="setting" id="colors-new-user">
   <h4>New users' color<span class="tag">Advanced</span></h4>
   <p>Used while icon customization is locked until orientation. Admins see it on user cards, and each user sees it on the user's own icon.</p>
-  <dl><div><dt>Choices</dt><dd>7 palette colors, or any color code</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>8 palette colors, or any color code</dd></div></dl>
 </article><article class="setting" id="appearance-theme">
   <h4>Default appearance</h4>
   <p>Each user can change this in <strong>Account</strong>.</p>
-  <dl><div><dt>Choices</dt><dd>Light · Dark · Automatic</dd></div><div><dt>Default</dt><dd>Automatic</dd></div></dl>
+  <dl><div><dt>Choices</dt><dd>Light · Dark · Automatic</dd></div><div><dt>Default</dt><dd>Light</dd></div></dl>
 </article></div>
 </section>
     <p class="fake-note">Pictures use made-up names, instruments and bookings.</p>

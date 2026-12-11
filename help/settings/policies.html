@@ -33,7 +33,7 @@
       <p class="crumbs"><a href="../">Help</a> <span aria-hidden="true">›</span> <a href="../#settings">Core settings</a> <span aria-hidden="true">›</span> Booking</p>
       <h1>Policies</h1>
       <p class="lede">Hours, closures, how far ahead users can book and limits.</p>
-      <p class="where">In the app: <strong>Core settings</strong> › <strong>Policies</strong> · 68 settings</p>
+      <p class="where">In the app: <strong>Core settings</strong> › <strong>Policies</strong> · 73 settings</p>
       <ul class="toc"><li><a href="#hours">Hours</a></li><li><a href="#booking">Booking</a></li><li><a href="#limits">Limits</a></li></ul>
     </div>
   </section>
@@ -50,11 +50,15 @@
   <dl><div><dt>If blank</dt><dd>None yet.</dd></div></dl>
 </article><article class="setting" id="holidays-show">
   <h4>Show holidays on the calendar</h4>
-  <p>Shades and names holidays from the institute's holiday calendar.</p>
+  <p>Shows holidays from the app's built-in list on the calendar. Until the core adds its own list, the calendar uses the holidays selected in <strong>Starting holidays</strong>.</p>
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
+</article><article class="setting" id="holidays-start">
+  <h4>Starting holidays</h4>
+  <p>Pick which holidays show on the calendar until you add your own.</p>
+  <dl><div><dt>Choices</dt><dd>US federal holidays · Organization holidays · None</dd></div><div><dt>Default</dt><dd>US federal holidays</dd></div></dl>
 </article><article class="setting" id="holidays-closed">
   <h4>Close on holidays</h4>
-  <p>Only admins can book on holidays. Instruments set to stay open through closures can still be booked. Custom holidays in <strong>Appearance</strong> block bookings only on the days with <strong>Block bookings</strong> selected.</p>
+  <p>Only admins can book on holidays. Instruments set to stay open through closures can still be booked. <strong>Custom holidays</strong> in <strong>Appearance</strong> block bookings only on the days with <strong>Block bookings</strong> selected.</p>
   <dl><div><dt>Choices</dt><dd>Off · On</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article></div>
 </section>
@@ -62,7 +66,15 @@
   <h2>Booking</h2>
   
   <figure class="shot"><img src="../../help/img/settings-policies-booking.webp" width="1280" height="800" alt="Core settings, Policies, Booking tab" loading="lazy"><figcaption>Policies › Booking</figcaption></figure>
-  <div class="settings"><article class="setting" id="policies-horizon-days">
+  <div class="settings"><article class="setting" id="people-operator-availability">
+  <h4>Show operator availability to</h4>
+  <p>The shading that shows when an operator is available for assisted bookings.</p>
+  <dl><div><dt>Choices</dt><dd>All users · Admins only</dd></div><div><dt>Default</dt><dd>All users</dd></div></dl>
+</article><article class="setting" id="people-operator-shading">
+  <h4>Shade the times without an operator</h4>
+  <p>When off, the calendar shows only green available times, with no shading in the operator's color for busy or off-shift times.</p>
+  <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
+</article><article class="setting" id="policies-horizon-days">
   <h4>Maximum advance booking</h4>
   <p>How far ahead users can book, in days. Enter 0 for no limit. Admins can always book further ahead.</p>
   <dl><div><dt>Range</dt><dd>0 to 730 days</dd></div><div><dt>Default</dt><dd>0 days</dd></div></dl>
@@ -124,7 +136,7 @@
   <dl><div><dt>Range</dt><dd>1 to 1440 minutes</dd></div><div><dt>Default</dt><dd>20 minutes</dd></div></dl>
 </article><article class="setting" id="inactive-mark">
   <h4>Mark users inactive</h4>
-  <p>Marks users in <strong>Core settings</strong> &gt; <strong>Users</strong> when the last booking on an instrument type was too long ago. Users who never booked a type aren't marked.</p>
+  <p>Marks users in <strong>Users</strong> when the last booking on an instrument type was too long ago. Users who never booked a type aren't marked.</p>
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="inactive-days">
   <h4>Inactive after this long without a booking<span class="tag">Advanced</span></h4>
@@ -244,6 +256,14 @@ Book it in the booking app.</dd></div></dl>
   <h4>Also list these users</h4>
   <p>These users are listed in the booking form with the users who made a request, with or without a request.</p>
   <dl><div><dt>If blank</dt><dd>Leave blank to list only users with a request.</dd></div></dl>
+</article><article class="setting" id="sessions-assisted">
+  <h4>Operator-assisted bookings</h4>
+  <p>Users can book an operator, such as a staff member, to run the instrument for them. Turn this off if users always operate instruments themselves.</p>
+  <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
+</article><article class="setting" id="sessions-operator-emails">
+  <h4>Operators users can book</h4>
+  <p>Separate with commas. Each operator's calendar shows when the operator is available.</p>
+  <dl><div><dt>If blank</dt><dd>Leave blank to use the operators in this site's setup file. A new core has none.</dd></div></dl>
 </article><article class="setting" id="dashboard-open-hours">
   <h4>Normal working hours per day<span class="tag">Advanced</span></h4>
   <p>Used for utilization on the <strong>Dashboard</strong>. It doesn't limit when users can book.</p>
@@ -266,7 +286,7 @@ Book it in the booking app.</dd></div></dl>
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="checkin-mode">
   <h4>Require check-in</h4>
-  <p>Users check in from the booking on arrival. A booking with no check-in by the deadline is marked a no-show, and billed as set in <strong>No-shows</strong> in <strong>Core settings</strong> &gt; <strong>Pricing</strong>.</p>
+  <p>Users check in from the booking on arrival. A booking with no check-in by the deadline is marked a no-show, and billed as set under <strong>No-shows</strong> in <strong>Pricing</strong>.</p>
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="checkin-opens">
   <h4>Check-in opens</h4>
@@ -312,7 +332,7 @@ Book it in the booking app.</dd></div></dl>
   <figure class="shot"><img src="../../help/img/settings-policies-limits.webp" width="1280" height="800" alt="Core settings, Policies, Limits tab" loading="lazy"><figcaption>Policies › Limits</figcaption></figure>
   <div class="settings"><article class="setting" id="limits-peak-start">
   <h4>Peak hours start</h4>
-  <p>Used by limits that count peak hours only, in <strong>Core settings</strong> &gt; <strong>Policies</strong> &gt; <strong>Limits</strong>.</p>
+  <p>Used by limits that count peak hours only, in <strong>Limits</strong>.</p>
   <dl><div><dt>Range</dt><dd>0 to 23 o'clock</dd></div><div><dt>Default</dt><dd>9 o'clock</dd></div></dl>
 </article><article class="setting" id="limits-peak-end">
   <h4>Peak hours end</h4>
@@ -324,7 +344,7 @@ Book it in the booking app.</dd></div></dl>
   <dl><div><dt>Choices</dt><dd>Weekdays · Every day</dd></div><div><dt>Default</dt><dd>Weekdays</dd></div></dl>
 </article><article class="setting" id="limits-repeat-weeks">
   <h4>Maximum repeat weeks</h4>
-  <p>How many more weeks admins can repeat a booking. It's also the most any instrument type's <strong>Repeat bookings weekly</strong> can allow.</p>
+  <p>The maximum number of weeks admins can repeat a booking. This also caps <strong>Weeks users can repeat ahead</strong> for all instrument types.</p>
   <dl><div><dt>Range</dt><dd>1 to 52 more weeks</dd></div><div><dt>Default</dt><dd>12 more weeks</dd></div></dl>
 </article><article class="setting" id="limits-waitlist-places">
   <h4>Waitlist spots per user<span class="tag">Advanced</span></h4>

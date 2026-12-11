@@ -33,7 +33,7 @@
       <p class="crumbs"><a href="../">Help</a> <span aria-hidden="true">›</span> <a href="../#settings">Core settings</a> <span aria-hidden="true">›</span> Core</p>
       <h1>General</h1>
       <p class="lede">The name, contacts and the words the app uses.</p>
-      <p class="where">In the app: <strong>Core settings</strong> › <strong>General</strong> · 41 settings</p>
+      <p class="where">In the app: <strong>Core settings</strong> › <strong>General</strong> · 44 settings</p>
       
     </div>
   </section>
@@ -82,11 +82,11 @@
   <dl><div><dt>If blank</dt><dd>Leave blank to use &quot;the&quot; before <strong>Core name</strong>.</dd></div></dl>
 </article><article class="setting" id="groups-name">
   <h4>Group name</h4>
-  <p>What messages call the core's list of users, for example &quot;MS group&quot; or &quot;high-end microscopy group&quot;.</p>
+  <p>Name that messages use for the core's list of users.</p>
   <dl><div><dt>If blank</dt><dd>Leave blank to use &quot;the core's list&quot;.</dd></div></dl>
 </article><article class="setting" id="core-help-email">
   <h4>Help email</h4>
-  <p>Where users email for help, shown on <strong>Help</strong> as <strong>Email the core</strong>. Messages that tell users an action isn't allowed can end with it too, when <strong>Help email</strong> is selected for <strong>Support contact on blocked actions</strong> in <strong>Core settings</strong> &gt; <strong>Messages</strong>.</p>
+  <p>Where users email for help, shown on <strong>Help</strong> as <strong>Email the core</strong>. Messages that tell users an action isn't allowed can end with it too, when <strong>Help email</strong> is selected for <strong>Support contact on blocked actions</strong> in <strong>Messages</strong>.</p>
   <dl><div><dt>If blank</dt><dd>Leave blank for no Email the core link. Messages set to end with the help email then end with no contact line.</dd></div></dl>
 </article><article class="setting" id="wording-operator">
   <h4>Word for operator</h4>
@@ -94,7 +94,7 @@
   <dl><div><dt>If blank</dt><dd>Leave blank to use operator.</dd></div></dl>
 </article><article class="setting" id="wording-core">
   <h4>Word for core</h4>
-  <p>Replaces core on pages across the app. With Lab, <strong>Core settings</strong> reads Site settings. The site's name stays as written, and emails still use core.</p>
+  <p>Sets the word used for your site on pages across the app, without changing the site's name.</p>
   <dl><div><dt>Choices</dt><dd>Core · Facility · Lab</dd></div><div><dt>Default</dt><dd>Core</dd></div></dl>
 </article><article class="setting" id="wording-lab">
   <h4>Word for lab</h4>
@@ -144,6 +144,14 @@
   <h4>Tour frequency</h4>
   <p>Skipping means selecting <strong>Skip for now</strong> or closing the tour early.</p>
   <dl><div><dt>Choices</dt><dd>Show once · Ask users · Until completed</dd></div><div><dt>Default</dt><dd>Show once</dd></div></dl>
+</article><article class="setting" id="help-button-admins">
+  <h4>Show the ? button to admins</h4>
+  <p>Hides or shows the ? button for admins, while Help still opens walkthroughs when turned off.</p>
+  <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
+</article><article class="setting" id="help-button-users">
+  <h4>Show the ? button to users</h4>
+  <p>Hides or shows the ? button for users, while Help still opens tips when turned off.</p>
+  <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>On</dd></div></dl>
 </article><article class="setting" id="access-steps">
   <h4>Access steps</h4>
   <p>The steps users see in <strong>How access works</strong>. Edit the steps in place on <strong>Help</strong>.</p>
@@ -160,17 +168,21 @@
   <h4>Page names</h4>
   <p>The core's names for the pages linked from <strong>Help</strong>. Admins rename a page with <strong>Edit page</strong> on <strong>Help</strong>, and the page's address stays the same.</p>
   <dl><div><dt>If blank</dt><dd>Leave blank to use the built-in name of every page.</dd></div></dl>
+</article><article class="setting" id="pages-switches">
+  <h4>Pages turned on</h4>
+  <p>Which pages the core shows. A page turned off leaves every menu for admins and users, and nothing on it is deleted.</p>
+  <dl><div><dt>If blank</dt><dd>Leave blank to keep each page's default.</dd></div></dl>
 </article><article class="setting" id="incidents-user-reports">
   <h4>Allow users to report instrument problems</h4>
-  <p>Reports go to <strong>Audit</strong> &gt; <strong>Incidents</strong>. Admins can always log incidents.</p>
+  <p>Reports go to <strong>Incidents</strong>. Admins can always log incidents.</p>
   <dl><div><dt>Choices</dt><dd>Any booking · Own bookings only · Off</dd></div><div><dt>Default</dt><dd>Any booking</dd></div></dl>
 </article><article class="setting" id="sops-show">
   <h4>Show instrument guides and SOPs to users</h4>
-  <p>Each instrument's guides, set in <strong>Core settings</strong> &gt; <strong>Instruments</strong>, appear on the instrument's bookings and in <strong>Help</strong>. Admins always see them.</p>
+  <p>Each instrument's guides, set in <strong>Instruments</strong>, appear on the instrument's bookings and in <strong>Help</strong>. Admins always see them.</p>
   <dl><div><dt>Choices</dt><dd>Off · On</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="demos-rsvp">
   <h4>RSVP forms on demos</h4>
-  <p>A demo can ask users to RSVP to take part or only watch, with custom questions and an optional number of places. Turn it on for each demo in <strong>Core settings</strong> &gt; <strong>Announcements</strong>.</p>
+  <p>A demo can ask users to RSVP to take part or only watch, with custom questions and an optional number of places. Turn it on for each demo in <strong>Announcements</strong>.</p>
   <dl><div><dt>Choices</dt><dd>On · Off</dd></div><div><dt>Default</dt><dd>Off</dd></div></dl>
 </article><article class="setting" id="publications-show">
   <h4>Track publications that used the core</h4>
